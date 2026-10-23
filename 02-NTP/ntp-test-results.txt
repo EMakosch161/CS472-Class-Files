@@ -1,0 +1,157 @@
+NTP Results
+
+====== AWS ========
+
+2026-10-22T20:18:46-04:00
+Querying NTP server: time.aws.com
+Server IP: 3.86.4.106
+Connecting to time.aws.com (3.86.4.106) on port 123
+
+Sending NTP request...
+
+--- Request Packet (client to server) ---
+Leap Indicator: 3
+Version: 4
+Mode: 3
+Stratum: 0
+Poll: 6
+Precision: -20
+Reference ID: [0x00000000] NONE
+Root Delay: 0.000000 seconds
+Root Dispersion: 0.000000 seconds
+Reference Time: 0 (not set)
+Original Time (T1): 0 (not set)
+Receive Time (T2): 0 (not set)
+Transmit Time (T1): 2026-10-22 20:18:46.864954 (Local Time)
+
+Received NTP response from time.aws.com!
+
+--- Response Packet (server to client) ---
+Leap Indicator: 0
+Version: 4
+Mode: 4
+Stratum: 4
+Poll: 6
+Precision: -18
+Reference ID: [0xA9FEA97B] 169.254.169.123
+Root Delay: 0.000443 seconds
+Root Dispersion: 0.000229 seconds
+Reference Time: 2026-10-22 20:18:42.995768 (Local Time)
+Original Time (T1): 2026-10-22 20:18:46.864954 (Local Time)
+Receive Time (T2): 2026-10-22 20:18:46.872654 (Local Time)
+Transmit Time (T3): 2026-10-22 20:18:46.872656 (Local Time)
+
+=== NTP Time Synchronization Results ===
+Server: time.aws.com
+Server Time: 2026-10-22 20:18:46.872656 (local time)
+Local Time:  2026-10-22 20:18:46.881860 (local time)
+Round Trip Delay: 0.016905 seconds
+Time Offset: -0.000753 seconds
+Final Dispersion: 0.008903 seconds
+
+Your clock is running AHEAD by 0.753ms
+Your estimated time error will be +/- 8.903ms
+
+===== time.google =====
+
+2026-10-22T20:21:05-04:00
+Querying NTP server: time.google.com
+Server IP: 216.239.35.12
+Connecting to time.google.com (216.239.35.12) on port 123
+
+Sending NTP request...
+
+--- Request Packet (client to server) ---
+Leap Indicator: 3
+Version: 4
+Mode: 3
+Stratum: 0
+Poll: 6
+Precision: -20
+Reference ID: [0x00000000] NONE
+Root Delay: 0.000000 seconds
+Root Dispersion: 0.000000 seconds
+Reference Time: 0 (not set)
+Original Time (T1): 0 (not set)
+Receive Time (T2): 0 (not set)
+Transmit Time (T1): 2026-10-22 20:21:06.000456 (Local Time)
+
+Received NTP response from time.google.com!
+
+--- Response Packet (server to client) ---
+Leap Indicator: 0
+Version: 4
+Mode: 4
+Stratum: 1
+Poll: 6
+Precision: -20
+Reference ID: [0x474F4F47] GOOG
+Root Delay: 0.000000 seconds
+Root Dispersion: 0.000092 seconds
+Reference Time: 2026-10-22 20:21:05.363096 (Local Time)
+Original Time (T1): 2026-10-22 20:21:06.000456 (Local Time)
+Receive Time (T2): 2026-10-22 20:21:05.363096 (Local Time)
+Transmit Time (T3): 2026-10-22 20:21:05.363096 (Local Time)
+
+=== NTP Time Synchronization Results ===
+Server: time.google.com
+Server Time: 2026-10-22 20:21:05.363096 (local time)
+Local Time:  2026-10-22 20:21:06.024541 (local time)
+Round Trip Delay: 0.024085 seconds
+Time Offset: -0.649403 seconds
+Final Dispersion: 0.012134 seconds
+
+Your clock is running AHEAD by 649.403ms
+Your estimated time error will be +/- 12.134ms
+
+===== pool.ntp.org ======
+
+2026-10-22T20:22:18-04:00
+Querying NTP server: pool.ntp.org
+Server IP: 97.107.136.23
+Connecting to pool.ntp.org (97.107.136.23) on port 123
+
+Sending NTP request...
+
+--- Request Packet (client to server) ---
+Leap Indicator: 3
+Version: 4
+Mode: 3
+Stratum: 0
+Poll: 6
+Precision: -20
+Reference ID: [0x00000000] NONE
+Root Delay: 0.000000 seconds
+Root Dispersion: 0.000000 seconds
+Reference Time: 0 (not set)
+Original Time (T1): 0 (not set)
+Receive Time (T2): 0 (not set)
+Transmit Time (T1): 2026-10-22 20:22:18.290293 (Local Time)
+
+Received NTP response from pool.ntp.org!
+
+--- Response Packet (server to client) ---
+Leap Indicator: 0
+Version: 4
+Mode: 4
+Stratum: 2
+Poll: 6
+Precision: -25
+Reference ID: [0xE4BC0F93] 228.188.15.147
+Root Delay: 0.006104 seconds
+Root Dispersion: 0.000214 seconds
+Reference Time: 2026-10-22 20:21:48.420572 (Local Time)
+Original Time (T1): 2026-10-22 20:22:18.290293 (Local Time)
+Receive Time (T2): 2026-10-22 20:22:18.402556 (Local Time)
+Transmit Time (T3): 2026-10-22 20:22:18.402594 (Local Time)
+
+=== NTP Time Synchronization Results ===
+Server: pool.ntp.org
+Server Time: 2026-10-22 20:22:18.402594 (local time)
+Local Time:  2026-10-22 20:22:18.303747 (local time)
+Round Trip Delay: 0.013416 seconds
+Time Offset: 0.105555 seconds
+Final Dispersion: 0.009974 seconds
+
+Your clock is running BEHIND by 105.555ms
+Your estimated time error will be +/- 9.974ms
