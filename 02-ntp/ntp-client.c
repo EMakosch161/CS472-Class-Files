@@ -380,28 +380,7 @@ void demonstrate_epoch_conversion(void) {
  */
 
 //STUDENT TODO
-/*
- * Get current system time and convert to NTP timestamp format
- * 
- * WHAT TO DO:
- * 1. Use gettimeofday() to get current Unix time (seconds + microseconds)
- * 2. Convert Unix epoch (1970) to NTP epoch (1900) by adding NTP_EPOCH_OFFSET
- * 3. Convert microseconds to NTP fractional format (1/2^32 units)
- * 
- * KEY C FUNCTIONS TO USE:
- * - gettimeofday() - gets current time as seconds + microseconds
- * 
- * EXAMPLE BEHAVIOR:
- * If current time is Sept 15, 2025 13:36:14.541216 UTC (Unix 1757943374):
- * - ntp_ts->seconds should be 3966932174 (1757943374 + NTP_EPOCH_OFFSET)
- * - ntp_ts->fraction should be about 2324505020 (541216 microseconds converted)
- * 
- * MATH HINT:
- * To convert microseconds to NTP fraction: (microseconds * 2^32) / 1,000,000
- * 
- * DEBUGGING TIP:
- * Use demonstrate_epoch_conversion() to verify your conversion logic
- */
+// Get current system time and convert to NTP timestamp format
 void get_current_ntp_time(ntp_timestamp_t *ntp_ts){
     struct timeval current_time;
     gettimeofday(&current_time, NULL);
@@ -417,30 +396,7 @@ void get_current_ntp_time(ntp_timestamp_t *ntp_ts){
 }
 
 //STUDENT TODO
-/*
- * Convert NTP timestamp to human-readable string
- * 
- * WHAT TO DO:
- * 1. Convert NTP timestamp back to Unix time (subtract NTP_EPOCH_OFFSET)
- * 2. Convert NTP fraction back to microseconds
- * 3. Use localtime() or gmtime() based on 'local' parameter
- * 4. Format using snprintf() in "YYYY-MM-DD HH:MM:SS.uuuuuu" format
- * 
- * KEY C FUNCTIONS TO USE:
- * - localtime() - converts to local timezone
- * - gmtime() - converts to UTC
- * - snprintf() - formats the string
- * 
- * EXAMPLE BEHAVIOR:
- * Input: NTP timestamp for Sept 15, 2025 13:36:14.541216
- * Output: "2025-09-15 13:36:14.541216" (if UTC) or local timezone equivalent
- * 
- * MATH HINT:
- * To convert NTP fraction to microseconds: (fraction * 1,000,000) / 2^32
- * 
- * ERROR HANDLING:
- * If conversion fails, use snprintf to write "INVALID_TIME" to buffer
- */
+//Convert NTP timestamp to human-readable string
 void ntp_time_to_string(const ntp_timestamp_t *ntp_ts, char *buffer, size_t buffer_size, int local) {
     time_t unix_secs= (time_t)ntp_ts->seconds;
     uint64_t micro_secs= ntp_ts->fraction;
@@ -471,28 +427,7 @@ void ntp_time_to_string(const ntp_timestamp_t *ntp_ts, char *buffer, size_t buff
 }
 
 //STUDENT TODO
-/*
- * Convert NTP timestamp to double for mathematical operations
- * 
- * WHAT TO DO:
- * 1. Convert seconds part to double
- * 2. Convert fraction part to decimal fraction (divide by 2^32)
- * 3. Add them together
- * 
- * KEY C FUNCTIONS TO USE:
- * - Standard arithmetic operations
- * - Type casting to double
- * 
- * EXAMPLE BEHAVIOR:
- * Input: seconds=3933894574, fraction=2324671300
- * Output: 3933894574.541216 (approximately)
- * 
- * PURPOSE:
- * This allows precise mathematical operations needed for NTP calculations
- * 
- * PRECISION NOTE:
- * Use NTP_FRACTION_SCALE (2^32) constant for the division
- */
+//Convert NTP timestamp to double for mathematical operations
 double ntp_time_to_double(const ntp_timestamp_t* timestamp) {
     double secs= timestamp->seconds;
     double frac= timestamp->fraction;
@@ -503,24 +438,7 @@ double ntp_time_to_double(const ntp_timestamp_t* timestamp) {
 }
 
 //STUDENT TODO
-/*
- * Print NTP timestamp with descriptive label
- * 
- * WHAT TO DO:
- * 1. Use ntp_time_to_string() to convert timestamp to string
- * 2. Print with appropriate label and timezone indicator
- * 3. A timestamp of all zeros means "not set" (for example, the unused
- *    timestamps in a request). Print "0 (not set)" instead of a 1900 date
- * 
- * KEY C FUNCTIONS TO USE:
- * - printf() - for formatted output
- * 
- * EXAMPLE BEHAVIOR:
- * Input: timestamp for current time, label="Transmit Time", local=1
- * Output: "Transmit Time: 2025-09-15 13:36:14.541216 (Local Time)"
- * Input: all-zero timestamp, label="Receive Time (T2)"
- * Output: "Receive Time (T2): 0 (not set)"
- */
+//Print NTP timestamp with descriptive label
 void print_ntp_time(const ntp_timestamp_t *ts, const char* label, int local){
     char time_buffer[TIME_BUFF_SIZE];
 
@@ -543,70 +461,21 @@ void print_ntp_time(const ntp_timestamp_t *ts, const char* label, int local){
  */
 
 //STUDENT TODO
-/*
- * Convert NTP timestamp from host to network byte order
- * 
- * WHAT TO DO:
- * 1. Convert both seconds and fraction fields using htonl()
- * 2. Modify the structure in place
- * 
- * KEY C FUNCTIONS TO USE:
- * - htonl() - host to network long (32-bit conversion)
- * 
- * EXAMPLE BEHAVIOR:
- * Input: timestamp with seconds=0x12345678 (little-endian host)
- * Output: timestamp with seconds=0x78563412 (big-endian network)
- * 
- * WHY NEEDED:
- * Network protocols require consistent byte order across different architectures
- */
+//Convert NTP timestamp from host to network byte order
 void ntp_ts_to_net(ntp_timestamp_t* timestamp){
     timestamp->seconds= htonl(timestamp->seconds);
     timestamp->fraction= htonl(timestamp->fraction);
 }
 
 //STUDENT TODO
-/*
- * Convert NTP timestamp from network to host byte order
- * 
- * WHAT TO DO:
- * 1. Convert both seconds and fraction fields using ntohl()
- * 2. Modify the structure in place
- * 
- * KEY C FUNCTIONS TO USE:
- * - ntohl() - network to host long (32-bit conversion)
- * 
- * EXAMPLE BEHAVIOR:
- * Input: timestamp with seconds=0x78563412 (big-endian network)
- * Output: timestamp with seconds=0x12345678 (little-endian host)
- * 
- * WHY NEEDED:
- * Host processing requires native byte order for correct arithmetic
- */
+// Convert NTP timestamp from network to host byte order
 void ntp_ts_to_host(ntp_timestamp_t* timestamp){
     timestamp->seconds= ntohl(timestamp->seconds);
     timestamp->fraction= ntohl(timestamp->fraction);
 }
 
 //STUDENT TODO
-/*
- * Convert entire NTP packet from host to network byte order
- * 
- * WHAT TO DO:
- * 1. Convert all 32-bit fields using htonl(): root_delay, root_dispersion, reference_id
- * 2. Convert all timestamp fields using ntp_ts_to_net()
- * 3. Leave 8-bit fields unchanged (li_vn_mode, stratum, poll, precision)
- * 
- * KEY C FUNCTIONS TO USE:
- * - htonl() - for 32-bit fields
- * - ntp_ts_to_net() - for timestamp fields
- * 
- * EXAMPLE BEHAVIOR:
- * Converts all multi-byte fields in packet from host to network byte order
- * Single-byte fields (stratum, poll, etc.) remain unchanged
- * 
- * CALL THIS: Before sending packet over network
- */
+//Convert entire NTP packet from host to network byte order
 void ntp_to_net(ntp_packet_t* packet){
     packet->root_delay= htonl(packet->root_delay);
     packet->root_dispersion= htonl(packet->root_dispersion);
@@ -619,23 +488,7 @@ void ntp_to_net(ntp_packet_t* packet){
 }
 
 //STUDENT TODO
-/*
- * Convert entire NTP packet from network to host byte order
- * 
- * WHAT TO DO:
- * 1. Convert all 32-bit fields using ntohl(): root_delay, root_dispersion, reference_id
- * 2. Convert all timestamp fields using ntp_ts_to_host()
- * 3. Leave 8-bit fields unchanged
- * 
- * KEY C FUNCTIONS TO USE:
- * - ntohl() - for 32-bit fields
- * - ntp_ts_to_host() - for timestamp fields
- * 
- * EXAMPLE BEHAVIOR:
- * Converts all multi-byte fields in packet from network to host byte order
- * 
- * CALL THIS: After receiving packet from network
- */
+// Convert entire NTP packet from network to host byte order
 void ntp_to_host(ntp_packet_t* packet){
     packet->root_delay= ntohl(packet->root_delay);
     packet->root_dispersion= ntohl(packet->root_dispersion);
@@ -653,40 +506,7 @@ void ntp_to_host(ntp_packet_t* packet){
  */
 
 //STUDENT TODO
-/*
- * Build NTP client request packet
- * 
- * WHAT TO DO:
- * 1. Clear entire packet with memset()
- * 2. Set leap indicator, version, mode using SET_NTP_LI_VN_MODE macro
- *    - LI: NTP_LI_UNSYNC (3) - client clock not synchronized
- *    - VN: NTP_VERSION (4) - NTP version 4
- *    - Mode: NTP_MODE_CLIENT (3) - client request
- * 3. Set stratum to 0 (unspecified for client)
- * 4. Set poll to 6 (64 second interval)
- * 5. Set precision to -20 (~1 microsecond)
- * 6. Set root_delay and root_dispersion to 0
- * 7. Set reference_id to 0
- * 8. Clear all timestamp fields except transmit time
- * 9. Set transmit time to current time using get_current_ntp_time()
- * 
- * KEY C FUNCTIONS TO USE:
- * - memset() - clear packet structure
- * - memcpy() or assignment - set fields
- * - get_current_ntp_time() - set transmit timestamp
- * 
- * EXAMPLE BEHAVIOR:
- * Creates a valid NTP client request with:
- * - All control fields properly set
- * - Only transmit timestamp filled (others are zero)
- * - Packet ready to send to server
- * 
- * DEBUGGING TIP:
- * Use debug_print_bit_fields() to verify your bit field settings
- * 
- * RETURN VALUE:
- * RC_OK (0) on success, RC_BAD_PACKET (-1) if packet is NULL
- */
+ // Build NTP client request packet
 int build_ntp_request(ntp_packet_t* packet) {
     if (!packet) {
         return RC_BAD_PACKET;
@@ -701,7 +521,7 @@ int build_ntp_request(ntp_packet_t* packet) {
 
     get_current_ntp_time(&packet->xmit_time);
     // After you implement this, uncomment the line below to debug:
-    debug_print_bit_fields(packet);
+    //debug_print_bit_fields(packet); PASSED
     
     return RC_OK;
 }
@@ -712,39 +532,7 @@ int build_ntp_request(ntp_packet_t* packet) {
  */
 
 //STUDENT TODO
-/*
- * Decode NTP reference_id field based on stratum level
- * 
- * WHAT TO DO:
- * 1. Check buffer size requirements:
- *    - If ref_id == 0: need 5 bytes for "NONE"
- *    - If stratum >= 2: need 16 bytes for IP address string
- *    - If stratum < 2: need 5 bytes for 4-char ASCII code
- * 2. Handle ref_id == 0 case: copy "NONE" to buffer
- * 3. Handle stratum >= 2 case: treat ref_id as IP address
- *    - Convert ref_id to network byte order with htonl()
- *    - Use inet_ntop() to convert to IP string
- * 4. Handle stratum < 2 case: treat ref_id as 4 ASCII characters
- *    - Convert ref_id to network byte order with htonl()
- *    - Copy 4 bytes directly to buffer as characters (like "NIST")
- * 
- * KEY C FUNCTIONS TO USE:
- * - strcpy() - for "NONE" case
- * - htonl() - convert to network byte order for inet_ntop()
- * - inet_ntop() - convert IP address to string
- * - memset() and memcpy() - for ASCII character handling
- * 
- * EXAMPLE BEHAVIOR:
- * - ref_id=0: output="NONE"
- * - stratum=2, ref_id=0xcf424f67: output="207.66.79.103" (IP address)
- * - stratum=1, ref_id=0x4e495354: output="NIST" (ASCII characters)
- * 
- * BUFFER SIZE REQUIREMENTS:
- * - Return RC_BUFF_TOO_SMALL if buffer is too small for any case
- * 
- * RETURN VALUE:
- * RC_OK (0) on success, RC_BUFF_TOO_SMALL (-2) if buffer too small
- */
+// Decode NTP reference_id field based on stratum level
 int decode_reference_id(uint8_t stratum, uint32_t ref_id, char *buff, int buff_sz){
     int size_needed= 5;
 
@@ -768,72 +556,7 @@ int decode_reference_id(uint8_t stratum, uint32_t ref_id, char *buff, int buff_s
 }
 
 //STUDENT TODO
-/*
- * Calculate NTP time offset and delay using standard algorithm
- * 
- * WHAT TO DO:
- * 1. Extract the four timestamps and convert to double for precise math:
- *    - T1 = request->xmit_time (client request send time)
- *    - T2 = response->recv_time (server receive time)
- *    - T3 = response->xmit_time (server response send time)
- *    - T4 = recv_time (client response receive time)
- * 2. Calculate round-trip delay: delay = (T4 - T1) - (T3 - T2)
- * 3. Calculate time offset: offset = ((T2 - T1) + (T3 - T4)) / 2
- * 4. Calculate final dispersion using server values and computed delay
- * 5. Copy server and client timestamps to result structure
- * 
- * KEY C FUNCTIONS TO USE:
- * - ntp_time_to_double() - convert timestamps for math
- * - GET_NTP_Q1616_TS() - decode server dispersion/delay values
- * - memcpy() - copy timestamp structures
- * 
- * DETAILED MATH EXPLANATION:
- * 
- * NTP DELAY CALCULATION:
- * Formula: delay = (T4 - T1) - (T3 - T2)
- * Meaning: 
- * - (T4 - T1) = total time from client send to client receive
- * - (T3 - T2) = time the packet spent at the server
- * - Subtracting server time gives us pure network transit time
- * - This accounts for server processing delays
- * Example: If total round-trip is 100ms and server held packet for 20ms,
- *          then network delay = 100ms - 20ms = 80ms
- * 
- * NTP OFFSET CALCULATION:
- * Formula: offset = ((T2 - T1) + (T3 - T4)) / 2
- * Meaning:
- * - (T2 - T1) = how much client was behind when sending (includes network delay)
- * - (T3 - T4) = how much client was behind when receiving (includes network delay)
- * - Adding these cancels out network delays in opposite directions
- * - Dividing by 2 gives the average time difference
- * - Positive result: client clock is BEHIND server
- * - Negative result: client clock is AHEAD of server
- * Example: If T2-T1 = +50ms and T3-T4 = +30ms, offset = (50+30)/2 = +40ms behind
- * 
- * FINAL DISPERSION CALCULATION:
- * Formula: final_dispersion = server_dispersion + (server_delay/2) + (delay/2)
- * Meaning:
- * - server_dispersion = server's estimate of its own time accuracy
- * - server_delay/2 = half of server's root delay (accumulated network uncertainty)
- * - delay/2 = half of our measured delay (our network uncertainty)
- * - This gives total estimated error bounds for the time synchronization
- * - Smaller dispersion = more accurate time sync
- * Example: If server dispersion = 5ms, server delay = 10ms, our delay = 20ms
- *          then final_dispersion = 5 + 5 + 10 = 20ms error estimate
- * 
- * WHY THIS WORKS:
- * The NTP algorithm assumes network delays are symmetric (same in both directions).
- * While not always true, this assumption allows us to separate clock offset
- * from network delay using only four timestamps. The math elegantly cancels
- * out the network delay components when calculating offset.
- * 
- * EXAMPLE BEHAVIOR:
- * Input: Four timestamps from NTP exchange
- * Output: Populated ntp_result_t with offset, delay, dispersion, and times
- * 
- * RETURN VALUE:
- * 0 on success, -1 if any pointer is NULL
- */
+// Calculate NTP time offset and delay using standard algorithm
 int calculate_ntp_offset(const ntp_packet_t* request, 
                         const ntp_packet_t* response,
                         const ntp_timestamp_t* recv_time, 
@@ -850,6 +573,9 @@ int calculate_ntp_offset(const ntp_packet_t* request,
 
     double delay= (t4 - t1) - (t3 - t2);
     double offset= ((t2 - t1) + (t3 - t4)) / 2.0;
+
+    // reject negative delays / invalid timestamps
+    if (t4 < t1 || t3 < t2 || delay < 0){ return RC_BAD_PACKET; }
 
     result->delay= delay;
     result->offset= offset;
@@ -870,43 +596,7 @@ int calculate_ntp_offset(const ntp_packet_t* request,
  */
 
 //STUDENT TODO
-/*
- * Print detailed NTP packet information in human-readable format
- * 
- * WHAT TO DO:
- * 1. Print a header with the label and the direction: packet_type is
- *    IS_REQUEST (client to server) or IS_RESPONSE (server to client)
- * 2. Extract and print bit fields using GET_NTP_* macros:
- *    - Leap Indicator, Version, Mode
- * 3. Print basic fields: stratum, poll, precision
- * 4. Decode and print reference_id using decode_reference_id()
- * 5. Print root_delay and root_dispersion in seconds using GET_NTP_Q1616_TS()
- * 6. Print all timestamps using print_ntp_time(), always in LOCAL_TIME so
- *    request and response times are easy to compare
- * 
- * KEY C FUNCTIONS TO USE:
- * - printf() - formatted output
- * - GET_NTP_LI(), GET_NTP_VN(), GET_NTP_MODE() - extract bit fields
- * - GET_NTP_Q1616_TS() - decode root_delay and root_dispersion to seconds
- * - decode_reference_id() - decode reference field
- * - print_ntp_time() - format timestamps
- * 
- * EXAMPLE OUTPUT:
- * --- Response Packet (server to client) ---
- * Leap Indicator: 0
- * Version: 4
- * Mode: 4
- * Stratum: 2
- * Poll: 6
- * Precision: -24
- * Reference ID: [0x179b2826] 23.155.40.38
- * Root Delay: 0.000351 seconds
- * Root Dispersion: 0.025467 seconds
- * Reference Time: 2025-09-15 08:58:17.614668 (Local Time)
- * Original Time (T1): 2025-09-15 09:09:34.232246 (Local Time)
- * Receive Time (T2): 2025-09-15 09:09:34.348225 (Local Time)
- * Transmit Time (T3): 2025-09-15 09:09:34.348244 (Local Time)
- */
+// Print detailed NTP packet information in human-readable format
 void print_ntp_packet_info(const ntp_packet_t* packet, const char* label, int packet_type) {
     char ref_id_str[16];
 
@@ -937,34 +627,18 @@ void print_ntp_packet_info(const ntp_packet_t* packet, const char* label, int pa
     print_ntp_time(&packet->ref_time, "Reference Time", LOCAL_TIME);
     print_ntp_time(&packet->orig_time, "Original Time (T1)", LOCAL_TIME);
     print_ntp_time(&packet->recv_time, "Receive Time (T2)", LOCAL_TIME);
-    print_ntp_time(&packet->xmit_time, "Transmit Time (T3)", LOCAL_TIME);
+
+    // send t1 for request | send t3 for response
+    if (packet_type == IS_REQUEST){
+        print_ntp_time(&packet->xmit_time, "Transmit Time (T1)", LOCAL_TIME);
+    } else {
+        print_ntp_time(&packet->xmit_time, "Transmit Time (T3)", LOCAL_TIME);
+    }
 
 }
 
 //STUDENT TODO
-/*
- * Print NTP synchronization results with user-friendly analysis
- * 
- * WHAT TO DO:
- * 1. Convert server and client timestamps to readable strings
- * 2. Print server time, local time, and round-trip delay
- * 3. Print time offset and final dispersion
- * 4. Analyze offset to determine if clock is ahead or behind
- * 5. Convert values to milliseconds for easier reading
- *
- * EXAMPLE OUTPUT: 
-=== NTP Time Synchronization Results ===
-Server: pool.ntp.org
-Server Time: 2025-09-15 09:09:34.348244 (local time)
-Local Time:  2025-09-15 09:09:34.302108 (local time)
-Round Trip Delay: 0.069842 seconds
-
-Time Offset: 0.081058 seconds
-Final Dispersion: 0.034921 seconds
-
-Your clock is running BEHIND by 81.06ms
-Your estimated time error will be +/- 34.92ms
- */
+// Print NTP synchronization results with user-friendly analysis
 void print_ntp_results(const ntp_result_t* result) {
     char server_time_str[TIME_BUFF_SIZE];
     char client_time_str[TIME_BUFF_SIZE];
