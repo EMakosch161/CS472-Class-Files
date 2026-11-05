@@ -119,4 +119,9 @@ void start_server(const char* addr, int port);
  * or keep them as static functions in your .c file.
  */
 
+
+int service_client_loop(int client_socket);
+int build_response(crypto_msg_t *request, crypto_msg_t *response, 
+                   crypto_key_t *client_key, crypto_key_t *server_key);
+
 #endif // __CRYPTO_SERVER_H__

@@ -61,72 +61,6 @@
  * 
  * FUNCTION STRUCTURE:
  * 
- * void start_server(const char* addr, int port) {
- *     // 1. Create TCP socket
- *     // 2. Set SO_REUSEADDR option (for development)
- *     // 3. Configure server address (sockaddr_in)
- *     //    - Handle "0.0.0.0" specially (use INADDR_ANY)
- *     // 4. Bind socket to address
- *     // 5. Start listening (use BACKLOG constant)
- *     // 6. Call your server loop function
- *     // 7. Close socket
- * }
- * 
- * int server_loop(int server_socket, const char* addr, int port) {
- *     // 1. Print "Server listening..." message
- *     // 2. Infinite loop:
- *     //    a) Accept connection (creates new client socket)
- *     //    b) Get client IP using inet_ntop()
- *     //    c) Print "Client connected..." message
- *     //    d) Call service_client_loop(client_socket)
- *     //    e) Check return code:
- *     //       - RC_CLIENT_EXITED: close socket, accept next client
- *     //       - RC_CLIENT_REQ_SERVER_EXIT: close sockets, return
- *     //       - Error: close socket, continue
- *     //    f) Close client socket
- *     // 3. Return when server shutdown requested
- * }
- * 
- * int service_client_loop(int client_socket) {
- *     // 1. Allocate send/receive buffers
- *     // 2. Initialize keys to NULL_CRYPTO_KEY
- *     // 3. Loop:
- *     //    a) Receive PDU from client
- *     //    b) Check recv() return:
- *     //       - 0: client closed, return RC_CLIENT_EXITED
- *     //       - <0: error, return RC_CLIENT_EXITED
- *     //    c) Cast buffer to crypto_msg_t*
- *     //    d) Check for MSG_CMD_SERVER_STOP -> return RC_CLIENT_REQ_SERVER_EXIT
- *     //    e) Build response PDU (use helper function)
- *     //    f) Send response
- *     //    g) Loop back
- *     // 4. Free buffers before returning
- * }
- * 
- * int build_response(crypto_msg_t *request, crypto_msg_t *response, 
- *                    crypto_key_t *client_key, crypto_key_t *server_key) {
- *     // 1. Set response->header.direction = DIR_RESPONSE
- *     // 2. Set response->header.msg_type = request->header.msg_type
- *     // 3. Switch on request type:
- *     //    MSG_KEY_EXCHANGE:
- *     //      - Call gen_key_pair(server_key, client_key)
- *     //      - Copy client_key to response->payload
- *     //      - Set payload_len = sizeof(crypto_key_t)
- *     //    MSG_DATA:
- *     //      - Format: "echo <original message>"
- *     //      - Copy to response->payload
- *     //      - Set payload_len
- *     //    MSG_ENCRYPTED_DATA:
- *     //      - Decrypt request->payload using decrypt_string()
- *     //      - Format: "echo <decrypted message>"
- *     //      - Encrypt result using encrypt_string()
- *     //      - Copy encrypted data to response->payload
- *     //      - Set payload_len
- *     //    MSG_CMD_*:
- *     //      - Set payload_len = 0
- *     // 4. Return sizeof(crypto_pdu_t) + payload_len
- * }
- * 
  * =============================================================================
  * IMPORTANT PROTOCOL DETAILS:
  * =============================================================================
@@ -226,6 +160,144 @@
 #include "crypto-server.h"
 #include "crypto-lib.h"
 #include "protocol.h"
+#include "crypto-echo.h"
+
+int server_loop(int server_socket, const char* addr, int port) {
+    printf("Server listening on %s:%d\n", addr, port);
+
+    while (1){
+        printf("Waiting for client connections...\n");
+        int client_socket= accept(server_socket, NULL, NULL);
+
+        if (client_socket < 0){
+            perror("accept");
+            continue;
+        }
+
+        printf("Client connected\n");
+        service_client_loop(client_socket);
+        close(client_socket);
+        printf("Client disconnected\n");
+    }
+}
+
+int service_client_loop(int client_socket) {
+    crypto_msg_t *request= malloc(BUFFER_SIZE);
+    crypto_msg_t *response= malloc(BUFFER_SIZE);
+
+    if (request == NULL || response == NULL){
+        fprintf(stderr, "Memory allocation failed\n");
+        free(request);
+        free(response);
+        return -1;
+    }
+
+    crypto_key_t server_key= NULL_CRYPTO_KEY;
+    crypto_key_t client_key= NULL_CRYPTO_KEY;
+
+    while (1){
+        ssize_t received= recv_all(client_socket, (char*)request, sizeof(crypto_pdu_t));
+        if (received <= 0) break;
+
+        request->header.payload_len= ntohs(request->header.payload_len);
+
+        if (request->header.direction != DIR_REQUEST || request->header.payload_len > MAX_MSG_DATA_SIZE){
+            fprintf(stderr, "Invalid message direction\n");
+            break;
+        }
+
+        if (request->header.payload_len > 0){
+            received= recv_all(client_socket, (char*)request->payload, request->header.payload_len);
+            if (received <= 0) break;
+        }
+
+        int res_size= build_response(request, response, &client_key, &server_key);
+        if (res_size < 0) break;
+        
+        response->header.payload_len= htons(response->header.payload_len);
+
+        if (send_all(client_socket, (char*)response, res_size) < 0) break;
+    }
+
+    free(request);
+    free(response);
+
+    return RC_CLIENT_EXITED;
+}
+
+int build_response(crypto_msg_t *request, crypto_msg_t *response, 
+                   crypto_key_t *client_key, crypto_key_t *server_key) {
+    response->header.msg_type= request->header.msg_type;
+    response->header.direction= DIR_RESPONSE;
+    response->header.payload_len= 0;
+
+    if (request->header.msg_type == MSG_DATA){
+        size_t msg_len= request->header.payload_len;
+
+        if (msg_len > MAX_MSG_DATA_SIZE - 5){
+            fprintf(stderr, "Message too long\n");
+            return -1;
+        }
+
+        memcpy(response->payload, "echo ", 5);
+        memcpy(response->payload + 5, request->payload, msg_len);
+
+        response->header.payload_len= msg_len + 5;
+    } else if (request->header.msg_type == MSG_ENCRYPTED_DATA){
+        if ((server_key) == NULL_CRYPTO_KEY){
+            fprintf(stderr, "No session key established\n");
+            return -1;
+        }
+
+        size_t msg_len= request->header.payload_len;
+
+        if (msg_len > MAX_MSG_DATA_SIZE - 5){
+            fprintf(stderr, "Encrypted message too long\n");
+            return -1;
+        }
+
+        uint8_t plaintext[BUFFER_SIZE];
+        memcpy(plaintext, "echo ", 5);
+
+        if (msg_len > 0){
+            int dec_len= decrypt_string(*server_key, plaintext + 5, request->payload, msg_len);
+            
+            if (dec_len < 0){
+                fprintf(stderr, "Decryption failed\n");
+                return -1;
+            }
+        }
+
+        int enc_len= encrypt_string(*server_key, response->payload, plaintext, 5 + msg_len);
+
+        if (enc_len < 0){
+            fprintf(stderr, "Encryption failed\n");
+            return -1;
+        }
+
+        response->header.payload_len= enc_len;
+    } else if (request->header.msg_type == MSG_KEY_EXCHANGE){
+        if (request->header.payload_len != 0){
+            fprintf(stderr, "Invalid key exchange request\n");
+            return -1;
+        }
+
+        if (gen_key_pair(server_key, client_key) != RC_OK){
+            fprintf(stderr, "Key generation failed\n");
+            return -1;
+        }
+
+        crypto_key_t net_client_key= htons(*client_key);
+        memcpy(response->payload, &net_client_key, sizeof(crypto_key_t));
+        response->header.payload_len= sizeof(crypto_key_t);
+    } else {
+        fprintf(stderr, "Unsupported message type\n");
+        return -1;
+    }
+
+    return sizeof(crypto_pdu_t) + response->header.payload_len;
+}
+
 
 
 /* =============================================================================
@@ -246,10 +318,42 @@
  * NOTE: If addr is "0.0.0.0", use INADDR_ANY instead of inet_pton()
  */
 void start_server(const char* addr, int port) {
-    printf("Student TODO: Implement start_server()\n");
-    printf("  - Create TCP socket\n");
-    printf("  - Bind to %s:%d\n", addr, port);
-    printf("  - Listen for connections (BACKLOG = %d)\n", BACKLOG);
-    printf("  - Accept and handle clients in a loop\n");
-    printf("  - Close socket on shutdown\n");
+    int server_socket = socket(AF_INET, SOCK_STREAM, 0);
+
+    if (server_socket < 0){
+        perror("socket");
+        return;
+    }
+
+    int opt = 1;
+    if (setsockopt(server_socket, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0){
+        perror("setsockopt");
+        close(server_socket);
+        return;
+    }
+
+    struct sockaddr_in server_addr= {0};
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(port);
+
+    if (inet_pton(AF_INET, addr, &server_addr.sin_addr) <= 0){
+        fprintf(stderr, "Invalid address: %s\n", addr);
+        close(server_socket);
+        return;
+    }
+
+    if (bind(server_socket, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0){
+        perror("bind");
+        close(server_socket);
+        return;
+    }
+
+    if (listen(server_socket, BACKLOG) < 0){
+        perror("listen");
+        close(server_socket);
+        return;
+    }
+
+    server_loop(server_socket, addr, port);
+    close(server_socket);
 }

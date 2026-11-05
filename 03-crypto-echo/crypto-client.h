@@ -99,5 +99,5 @@ void start_client(const char* addr, int port);
  * so cmd_buff must remain valid while using msg_cmd.
  */
 int get_command(char *cmd_buff, size_t cmd_buff_sz, msg_cmd_t *msg_cmd);
-
+int build_packet(const msg_cmd_t *cmd, crypto_msg_t *pdu, crypto_key_t key);
 #endif // __CRYPTO_CLIENT_H__

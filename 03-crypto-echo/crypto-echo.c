@@ -11,6 +11,9 @@
 #include "crypto-client.h"
 #include "crypto-server.h"
 
+#include <sys/socket.h>
+#include <errno.h>
+
 
 // Global socket for signal handler
 int server_sockfd = -1;
@@ -209,4 +212,41 @@ int extract_msg_data(const uint8_t *pdu_buff, uint16_t pdu_len, char *msg_str, u
     return 0;
 }
 
+ssize_t send_all(int sockfd, const char* buffer, size_t length){
+    size_t total_sent= 0;
+
+    while (total_sent < length){
+        ssize_t sent= send(sockfd, buffer + total_sent, length - total_sent, MSG_NOSIGNAL);
+
+        if (sent < 0){
+            if (errno == EINTR) continue;
+        perror("send");
+        return -1; 
+        }
+        
+        if (sent == 0) return -1;
+
+        total_sent += sent;
+    }
+
+    return total_sent;
+}
+
+ssize_t recv_all(int sockfd, char* buffer, size_t length){
+    size_t total_received= 0;
+
+    while (total_received < length){
+        ssize_t received= recv(sockfd, buffer + total_received, length - total_received, 0);
+
+        if (received < 0){
+            if (errno == EINTR) continue;
+            perror("recv");
+            return -1; 
+        } else if (received == 0) return 0; 
+
+        total_received += received;
+    }
+
+    return total_received;
+}
 

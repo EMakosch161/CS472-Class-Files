@@ -48,46 +48,6 @@
  * 
  * FUNCTION STRUCTURE:
  * 
- * void start_client(const char* addr, int port) {
- *     // 1. Create TCP socket
- *     // 2. Configure server address (sockaddr_in)
- *     // 3. Connect to server
- *     // 4. Print connection confirmation
- *     // 5. Call your communication loop function
- *     // 6. Close socket
- *     // 7. Print disconnection message
- * }
- * 
- * int client_loop(int socket_fd) {
- *     // 1. Allocate buffers (send, receive, input)
- *     // 2. Initialize session_key to NULL_CRYPTO_KEY
- *     // 3. Loop:
- *     //    a) Call get_command() to get user input
- *     //    b) Build PDU from command (use helper function)
- *     //    c) Send PDU using send()
- *     //    d) If exit command, break after sending
- *     //    e) Receive response using recv()
- *     //    f) Handle recv() return values (0 = closed, <0 = error)
- *     //    g) Process response:
- *     //       - If MSG_KEY_EXCHANGE: extract key from payload
- *     //       - If MSG_ENCRYPTED_DATA: decrypt using decrypt_string()
- *     //       - Print results
- *     //    h) Loop back
- *     // 4. Free buffers
- *     // 5. Return success/error code
- * }
- * 
- * int build_packet(const msg_cmd_t *cmd, crypto_msg_t *pdu, crypto_key_t key) {
- *     // 1. Set pdu->header.msg_type = cmd->cmd_id
- *     // 2. Set pdu->header.direction = DIR_REQUEST
- *     // 3. Based on cmd->cmd_id:
- *     //    - MSG_DATA: copy cmd->cmd_line to payload, set length
- *     //    - MSG_ENCRYPTED_DATA: encrypt cmd->cmd_line, set length
- *     //    - MSG_KEY_EXCHANGE: set length to 0
- *     //    - Command messages: set length to 0
- *     // 4. Return sizeof(crypto_pdu_t) + payload_len
- * }
- * 
  * =============================================================================
  * IMPORTANT PROTOCOL DETAILS:
  * =============================================================================
@@ -172,6 +132,145 @@
 #include "crypto-client.h"
 #include "crypto-lib.h"
 #include "protocol.h"
+#include "crypto-echo.h"
+
+int client_loop(int socket_fd) {
+    crypto_msg_t *request= malloc(BUFFER_SIZE);
+    crypto_msg_t *response= malloc(BUFFER_SIZE);
+    char input[BUFFER_SIZE];
+    msg_cmd_t cmd;
+    crypto_key_t session_key= NULL_CRYPTO_KEY;
+
+    if (request == NULL || response == NULL){
+        fprintf(stderr, "Memory allocation failed\n");
+        free(request);
+        free(response);
+        return -1;
+    }
+
+    while (1){
+        int status= get_command(input, sizeof(input), &cmd);
+
+        if (status == CMD_NO_EXEC) {
+            if (feof(stdin) || ferror(stdin)) break;
+            continue;
+        }
+
+        int req_size= build_packet(&cmd, request, session_key);
+        if (req_size < 0) continue;
+
+        request->header.payload_len= htons(request->header.payload_len);
+
+        if (send_all(socket_fd, (char*)request, req_size) < 0) break;
+
+        ssize_t received= recv_all(socket_fd, (char*)response, sizeof(crypto_pdu_t));
+
+        if (received <= 0) break;
+
+        response->header.payload_len= ntohs(response->header.payload_len);
+
+        if (response->header.direction != DIR_RESPONSE
+                || response->header.msg_type != cmd.cmd_id
+                || response->header.payload_len > MAX_MSG_DATA_SIZE){
+            fprintf(stderr, "Invalid response header\n");
+            break;
+        }
+
+        if (response->header.payload_len > 0){
+            received= recv_all(socket_fd, (char*)response->payload, response->header.payload_len);
+            if (received <= 0) break;
+        }
+
+        if (response->header.msg_type == MSG_KEY_EXCHANGE){
+            if (response->header.payload_len != sizeof(crypto_key_t)){
+                fprintf(stderr, "Invalid key exchange response\n");
+                break;
+            }
+
+            crypto_key_t net_key;
+            memcpy(&net_key, response->payload, sizeof(crypto_key_t));
+            session_key= ntohs(net_key);
+
+            printf("Received session key: 0x%04X\n", session_key);
+        } else if (response->header.msg_type == MSG_ENCRYPTED_DATA){
+            if (session_key == NULL_CRYPTO_KEY){
+                fprintf(stderr, "No session key established\n");
+                break;
+            }
+
+            uint8_t plaintext[BUFFER_SIZE];
+            size_t msg_len= response->header.payload_len;
+
+            if (msg_len > 0){
+                int dec_len= decrypt_string(session_key, plaintext, response->payload, msg_len);
+
+                if (dec_len < 0){
+                    fprintf(stderr, "Decryption failed\n");
+                    break;
+                }
+            }
+
+
+
+            plaintext[msg_len]= '\0';
+            printf("%s\n", (char*)plaintext);
+        } else {
+            printf("%.*s\n", (int)response->header.payload_len, (char*)response->payload);
+        }
+    }
+
+    free(request);
+    free(response);
+
+    return 0;
+}
+
+int build_packet(const msg_cmd_t *cmd, crypto_msg_t *pdu, crypto_key_t key) {
+    pdu->header.msg_type= cmd->cmd_id;
+    pdu->header.direction= DIR_REQUEST;
+    pdu->header.payload_len= 0;
+
+    if (cmd->cmd_id == MSG_DATA) {
+        size_t msg_len= strlen(cmd->cmd_line);
+        
+        if (msg_len > MAX_MSG_DATA_SIZE - 5) {
+            fprintf(stderr, "Message too long\n");
+            return -1;
+        }
+
+        memcpy(pdu->payload, cmd->cmd_line, msg_len);
+        pdu->header.payload_len= msg_len;
+    } else if (cmd->cmd_id == MSG_ENCRYPTED_DATA){
+        if (key == NULL_CRYPTO_KEY){
+            fprintf(stderr, "No session key available. Perform key exchange first.\n");
+            return -1;
+        }
+
+        size_t msg_len= strlen(cmd->cmd_line);
+
+        if(msg_len > MAX_MSG_DATA_SIZE - 5){
+            fprintf(stderr, "Message too long\n");
+            return -1;
+        }
+
+        if (msg_len > 0){
+            int enc_len= encrypt_string(key, pdu->payload, (uint8_t*)cmd->cmd_line, msg_len);
+            if (enc_len < 0){
+                fprintf(stderr, "Encryption failed\n");
+                return -1;
+            }
+            pdu->header.payload_len= enc_len;
+        }
+    } else if (cmd->cmd_id == MSG_KEY_EXCHANGE){
+        pdu->header.payload_len= 0;
+    } else {
+        fprintf(stderr, "Unsupported command\n");
+        return -1;
+    }
+
+    return sizeof(crypto_pdu_t) + pdu->header.payload_len;
+}
+
 
 
 /* =============================================================================
@@ -188,11 +287,34 @@
  *   port - Server port number (e.g., 1234)
  */
 void start_client(const char* addr, int port) {
-    printf("Student TODO: Implement start_client()\n");
-    printf("  - Create TCP socket\n");
-    printf("  - Connect to %s:%d\n", addr, port);
-    printf("  - Implement communication loop\n");
-    printf("  - Close socket when done\n");
+    int client_socket= socket(AF_INET, SOCK_STREAM, 0);
+
+    if (client_socket < 0) {
+        perror("socket");
+        return;
+    }
+
+    struct sockaddr_in server_addr= {0};
+    server_addr.sin_family= AF_INET;
+    server_addr.sin_port= htons(port);
+
+    if (inet_pton(AF_INET, addr, &server_addr.sin_addr) <= 0){
+        fprintf(stderr, "Invalid address: %s\n", addr);
+        close(client_socket);
+        return;
+    }
+
+    if (connect(client_socket, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0){
+        perror("connect");
+        close(client_socket);
+        return;
+    }
+
+    printf("Connected to server %s:%d\n", addr, port);
+    client_loop(client_socket);
+    close(client_socket);
+
+    return;
 }
 
 

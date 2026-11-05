@@ -28,8 +28,6 @@ void client_signal_handler(int sig);
 ssize_t send_all(int sockfd, const char* buffer, size_t length);
 int netmsg_from_cstr(const char *msg_str, uint8_t *msg_buff, uint16_t msg_buff_sz);
 int extract_msg_data(const uint8_t *pdu_buff, uint16_t pdu_len, char *msg_str, uint16_t max_str_len);
-
-
-
+ssize_t recv_all(int sockfd, char* buffer, size_t length);
 
 #endif
