@@ -1,0 +1,804 @@
+       0.000 ms  dp-client: NET: OUT CONNECT     pkt=0 bytes=28 delay=5ms
+       5.356 ms  dp-server: NET: IN  CONNECT     pkt=0 bytes=28
+       5.384 ms  dp-server: NET: OUT CONN_ACK    pkt=0 bytes=28 delay=17ms
+      22.578 ms  dp-client: NET: IN  CONN_ACK    pkt=0 bytes=28
+      22.611 ms  dp-client: NET: OUT DATA        pkt=1 bytes=508 delay=19ms
+      41.805 ms  dp-server: NET: IN  DATA        pkt=1 bytes=508
+      41.823 ms  dp-server: NET: OUT ACK         pkt=1 bytes=28 delay=10ms
+      52.002 ms  dp-client: NET: IN  ACK         pkt=1 bytes=28
+      52.029 ms  dp-client: NET: OUT DATA        pkt=2 bytes=508 delay=8ms
+      60.256 ms  dp-server: NET: IN  DATA        pkt=2 bytes=508
+      60.292 ms  dp-server: NET: OUT ACK         pkt=2 bytes=28 delay=3ms
+      63.552 ms  dp-client: NET: IN  ACK         pkt=2 bytes=28
+      63.569 ms  dp-client: NET: OUT DATA        pkt=3 bytes=508 delay=19ms
+      82.998 ms  dp-server: NET: IN  DATA        pkt=3 bytes=508
+      83.048 ms  dp-server: NET: OUT ACK         pkt=3 bytes=28
+      83.169 ms  dp-client: NET: IN  ACK         pkt=3 bytes=28
+      83.196 ms  dp-client: NET: OUT DATA        pkt=4 bytes=508 delay=17ms
+     101.064 ms  dp-server: NET: IN  DATA        pkt=4 bytes=508
+     101.145 ms  dp-server: NET: OUT ACK         pkt=4 bytes=28 delay=6ms
+     107.640 ms  dp-client: NET: IN  ACK         pkt=4 bytes=28
+     107.721 ms  dp-client: NET: OUT DATA        pkt=5 bytes=508 DROP
+     368.358 ms  dp-client: NET: TIMEOUT DATA        pkt=5 retransmitting
+     368.411 ms  dp-client: NET: OUT DATA        pkt=5 bytes=508 DROP
+     624.307 ms  dp-client: NET: TIMEOUT DATA        pkt=5 retransmitting
+     624.350 ms  dp-client: NET: OUT DATA        pkt=5 bytes=508 delay=14ms
+     638.717 ms  dp-server: NET: IN  DATA        pkt=5 bytes=508
+     638.764 ms  dp-server: NET: OUT ACK         pkt=5 bytes=28 delay=6ms
+     645.170 ms  dp-client: NET: IN  ACK         pkt=5 bytes=28
+     645.206 ms  dp-client: NET: OUT DATA        pkt=6 bytes=508 delay=3ms
+     648.485 ms  dp-server: NET: IN  DATA        pkt=6 bytes=508
+     648.510 ms  dp-server: NET: OUT ACK         pkt=6 bytes=28 delay=14ms
+     662.761 ms  dp-client: NET: IN  ACK         pkt=6 bytes=28
+     662.784 ms  dp-client: NET: OUT DATA        pkt=7 bytes=508 DROP
+     944.371 ms  dp-client: NET: TIMEOUT DATA        pkt=7 retransmitting
+     944.430 ms  dp-client: NET: OUT DATA        pkt=7 bytes=508 DROP
+    1201.024 ms  dp-client: NET: TIMEOUT DATA        pkt=7 retransmitting
+    1201.137 ms  dp-client: NET: OUT DATA        pkt=7 bytes=508 DROP
+    1456.377 ms  dp-client: NET: TIMEOUT DATA        pkt=7 retransmitting
+    1456.437 ms  dp-client: NET: OUT DATA        pkt=7 bytes=508 delay=6ms
+    1462.797 ms  dp-server: NET: IN  DATA        pkt=7 bytes=508
+    1462.833 ms  dp-server: NET: OUT ACK         pkt=7 bytes=28 delay=5ms
+    1468.141 ms  dp-client: NET: IN  ACK         pkt=7 bytes=28
+    1468.168 ms  dp-client: NET: OUT DATA        pkt=8 bytes=508 delay=17ms
+    1485.374 ms  dp-server: NET: IN  DATA        pkt=8 bytes=508
+    1485.399 ms  dp-server: NET: OUT ACK         pkt=8 bytes=28
+    1485.455 ms  dp-client: NET: IN  ACK         pkt=8 bytes=28
+    1485.467 ms  dp-client: NET: OUT DATA        pkt=9 bytes=508 DROP
+    1744.427 ms  dp-client: NET: TIMEOUT DATA        pkt=9 retransmitting
+    1744.487 ms  dp-client: NET: OUT DATA        pkt=9 bytes=508 delay=3ms
+    1747.823 ms  dp-server: NET: IN  DATA        pkt=9 bytes=508
+    1747.875 ms  dp-server: NET: OUT ACK         pkt=9 bytes=28 DROP
+    2000.300 ms  dp-client: NET: TIMEOUT DATA        pkt=9 retransmitting
+    2000.347 ms  dp-client: NET: OUT DATA        pkt=9 bytes=508 delay=10ms
+    2011.410 ms  dp-server: NET: IN  DATA        pkt=9 bytes=508
+    2011.491 ms  dp-server: NET: DUP DATA        pkt=9 already delivered, re-ACK
+    2011.497 ms  dp-server: NET: OUT ACK         pkt=9 bytes=28 delay=5ms
+    2017.377 ms  dp-client: NET: IN  ACK         pkt=9 bytes=28
+    2017.431 ms  dp-client: NET: OUT DATA        pkt=10 bytes=508 delay=1ms
+    2018.621 ms  dp-server: NET: IN  DATA        pkt=10 bytes=508
+    2018.635 ms  dp-server: NET: OUT ACK         pkt=10 bytes=28 DROP
+    2288.308 ms  dp-client: NET: TIMEOUT DATA        pkt=10 retransmitting
+    2288.357 ms  dp-client: NET: OUT DATA        pkt=10 bytes=508 delay=18ms
+    2306.567 ms  dp-server: NET: IN  DATA        pkt=10 bytes=508
+    2306.598 ms  dp-server: NET: DUP DATA        pkt=10 already delivered, re-ACK
+    2306.601 ms  dp-server: NET: OUT ACK         pkt=10 bytes=28 delay=17ms
+    2324.529 ms  dp-client: NET: IN  ACK         pkt=10 bytes=28
+    2324.579 ms  dp-client: NET: OUT DATA        pkt=11 bytes=508 DROP
+    2608.321 ms  dp-client: NET: TIMEOUT DATA        pkt=11 retransmitting
+    2608.393 ms  dp-client: NET: OUT DATA        pkt=11 bytes=508 DROP
+    2864.389 ms  dp-client: NET: TIMEOUT DATA        pkt=11 retransmitting
+    2864.456 ms  dp-client: NET: OUT DATA        pkt=11 bytes=508 delay=13ms
+    2877.854 ms  dp-server: NET: IN  DATA        pkt=11 bytes=508
+    2877.918 ms  dp-server: NET: OUT ACK         pkt=11 bytes=28 delay=20ms
+    2898.262 ms  dp-client: NET: IN  ACK         pkt=11 bytes=28
+    2898.314 ms  dp-client: NET: OUT DATA        pkt=12 bytes=508 delay=9ms
+    2907.734 ms  dp-server: NET: IN  DATA        pkt=12 bytes=508
+    2907.792 ms  dp-server: NET: OUT ACK         pkt=12 bytes=28 delay=7ms
+    2915.046 ms  dp-client: NET: IN  ACK         pkt=12 bytes=28
+    2915.067 ms  dp-client: NET: OUT DATA        pkt=13 bytes=508 delay=17ms
+    2932.644 ms  dp-server: NET: IN  DATA        pkt=13 bytes=508
+    2932.705 ms  dp-server: NET: OUT ACK         pkt=13 bytes=28 delay=16ms
+    2948.986 ms  dp-client: NET: IN  ACK         pkt=13 bytes=28
+    2949.014 ms  dp-client: NET: OUT DATA        pkt=14 bytes=508 delay=4ms
+    2953.173 ms  dp-server: NET: IN  DATA        pkt=14 bytes=508
+    2953.184 ms  dp-server: NET: OUT ACK         pkt=14 bytes=28 delay=15ms
+    2968.525 ms  dp-client: NET: IN  ACK         pkt=14 bytes=28
+    2968.586 ms  dp-client: NET: OUT DATA        pkt=15 bytes=508 delay=7ms
+    2976.157 ms  dp-server: NET: IN  DATA        pkt=15 bytes=508
+    2976.215 ms  dp-server: NET: OUT ACK         pkt=15 bytes=28 delay=2ms
+    2978.525 ms  dp-client: NET: IN  ACK         pkt=15 bytes=28
+    2978.552 ms  dp-client: NET: OUT DATA        pkt=16 bytes=508 delay=4ms
+    2982.821 ms  dp-server: NET: IN  DATA        pkt=16 bytes=508
+    2982.847 ms  dp-server: NET: OUT ACK         pkt=16 bytes=28 delay=9ms
+    2992.103 ms  dp-client: NET: IN  ACK         pkt=16 bytes=28
+    2992.127 ms  dp-client: NET: OUT DATA        pkt=17 bytes=508 delay=10ms
+    3002.402 ms  dp-server: NET: IN  DATA        pkt=17 bytes=508
+    3002.423 ms  dp-server: NET: OUT ACK         pkt=17 bytes=28 delay=11ms
+    3013.745 ms  dp-client: NET: IN  ACK         pkt=17 bytes=28
+    3013.800 ms  dp-client: NET: OUT DATA        pkt=18 bytes=508 delay=10ms
+    3024.093 ms  dp-server: NET: IN  DATA        pkt=18 bytes=508
+    3024.155 ms  dp-server: NET: OUT ACK         pkt=18 bytes=28 DROP
+    3280.569 ms  dp-client: NET: TIMEOUT DATA        pkt=18 retransmitting
+    3280.667 ms  dp-client: NET: OUT DATA        pkt=18 bytes=508 delay=1ms
+    3282.688 ms  dp-server: NET: IN  DATA        pkt=18 bytes=508
+    3282.762 ms  dp-server: NET: DUP DATA        pkt=18 already delivered, re-ACK
+    3282.769 ms  dp-server: NET: OUT ACK         pkt=18 bytes=28 DROP
+    3536.379 ms  dp-client: NET: TIMEOUT DATA        pkt=18 retransmitting
+    3536.444 ms  dp-client: NET: OUT DATA        pkt=18 bytes=508 DROP
+    3792.512 ms  dp-client: NET: TIMEOUT DATA        pkt=18 retransmitting
+    3792.574 ms  dp-client: NET: OUT DATA        pkt=18 bytes=508
+    3792.796 ms  dp-server: NET: IN  DATA        pkt=18 bytes=508
+    3792.830 ms  dp-server: NET: DUP DATA        pkt=18 already delivered, re-ACK
+    3792.837 ms  dp-server: NET: OUT ACK         pkt=18 bytes=28 delay=20ms
+    3813.332 ms  dp-client: NET: IN  ACK         pkt=18 bytes=28
+    3813.388 ms  dp-client: NET: OUT DATA        pkt=19 bytes=508 delay=1ms
+    3814.573 ms  dp-server: NET: IN  DATA        pkt=19 bytes=508
+    3814.589 ms  dp-server: NET: OUT ACK         pkt=19 bytes=28 delay=11ms
+    3825.747 ms  dp-client: NET: IN  ACK         pkt=19 bytes=28
+    3825.769 ms  dp-client: NET: OUT DATA        pkt=20 bytes=508 delay=11ms
+    3836.950 ms  dp-server: NET: IN  DATA        pkt=20 bytes=508
+    3836.980 ms  dp-server: NET: OUT ACK         pkt=20 bytes=28 delay=1ms
+    3838.118 ms  dp-client: NET: IN  ACK         pkt=20 bytes=28
+    3838.130 ms  dp-client: NET: OUT DATA        pkt=21 bytes=508 delay=6ms
+    3844.408 ms  dp-server: NET: IN  DATA        pkt=21 bytes=508
+    3844.432 ms  dp-server: NET: OUT ACK         pkt=21 bytes=28 delay=7ms
+    3851.689 ms  dp-client: NET: IN  ACK         pkt=21 bytes=28
+    3851.716 ms  dp-client: NET: OUT DATA        pkt=22 bytes=508 DROP
+    4112.756 ms  dp-client: NET: TIMEOUT DATA        pkt=22 retransmitting
+    4112.811 ms  dp-client: NET: OUT DATA        pkt=22 bytes=508 DROP
+    4368.318 ms  dp-client: NET: TIMEOUT DATA        pkt=22 retransmitting
+    4368.365 ms  dp-client: NET: OUT DATA        pkt=22 bytes=508 delay=14ms
+    4382.665 ms  dp-server: NET: IN  DATA        pkt=22 bytes=508
+    4382.693 ms  dp-server: NET: OUT ACK         pkt=22 bytes=28 delay=16ms
+    4399.352 ms  dp-client: NET: IN  ACK         pkt=22 bytes=28
+    4399.433 ms  dp-client: NET: OUT DATA        pkt=23 bytes=508 DROP
+    4656.313 ms  dp-client: NET: TIMEOUT DATA        pkt=23 retransmitting
+    4656.393 ms  dp-client: NET: OUT DATA        pkt=23 bytes=508 delay=1ms
+    4657.578 ms  dp-server: NET: IN  DATA        pkt=23 bytes=508
+    4657.595 ms  dp-server: NET: OUT ACK         pkt=23 bytes=28 delay=5ms
+    4662.821 ms  dp-client: NET: IN  ACK         pkt=23 bytes=28
+    4662.843 ms  dp-client: NET: OUT DATA        pkt=24 bytes=508 delay=11ms
+    4674.068 ms  dp-server: NET: IN  DATA        pkt=24 bytes=508
+    4674.090 ms  dp-server: NET: OUT ACK         pkt=24 bytes=28
+    4674.190 ms  dp-client: NET: IN  ACK         pkt=24 bytes=28
+    4674.212 ms  dp-client: NET: OUT DATA        pkt=25 bytes=508 delay=12ms
+    4686.345 ms  dp-server: NET: IN  DATA        pkt=25 bytes=508
+    4686.357 ms  dp-server: NET: OUT ACK         pkt=25 bytes=28 delay=16ms
+    4702.607 ms  dp-client: NET: IN  ACK         pkt=25 bytes=28
+    4702.649 ms  dp-client: NET: OUT DATA        pkt=26 bytes=508 delay=10ms
+    4713.029 ms  dp-server: NET: IN  DATA        pkt=26 bytes=508
+    4713.170 ms  dp-server: NET: OUT ACK         pkt=26 bytes=28 delay=9ms
+    4722.465 ms  dp-client: NET: IN  ACK         pkt=26 bytes=28
+    4722.494 ms  dp-client: NET: OUT DATA        pkt=27 bytes=508 DROP
+    4976.372 ms  dp-client: NET: TIMEOUT DATA        pkt=27 retransmitting
+    4976.432 ms  dp-client: NET: OUT DATA        pkt=27 bytes=508 delay=15ms
+    4992.646 ms  dp-server: NET: IN  DATA        pkt=27 bytes=508
+    4992.730 ms  dp-server: NET: OUT ACK         pkt=27 bytes=28 delay=4ms
+    4997.527 ms  dp-client: NET: IN  ACK         pkt=27 bytes=28
+    4997.578 ms  dp-client: NET: OUT DATA        pkt=28 bytes=508 delay=18ms
+    5015.930 ms  dp-server: NET: IN  DATA        pkt=28 bytes=508
+    5015.984 ms  dp-server: NET: OUT ACK         pkt=28 bytes=28 DROP
+    5296.319 ms  dp-client: NET: TIMEOUT DATA        pkt=28 retransmitting
+    5296.383 ms  dp-client: NET: OUT DATA        pkt=28 bytes=508 DROP
+    5552.314 ms  dp-client: NET: TIMEOUT DATA        pkt=28 retransmitting
+    5552.362 ms  dp-client: NET: OUT DATA        pkt=28 bytes=508
+    5552.524 ms  dp-server: NET: IN  DATA        pkt=28 bytes=508
+    5552.553 ms  dp-server: NET: DUP DATA        pkt=28 already delivered, re-ACK
+    5552.559 ms  dp-server: NET: OUT ACK         pkt=28 bytes=28 delay=17ms
+    5569.818 ms  dp-client: NET: IN  ACK         pkt=28 bytes=28
+    5569.831 ms  dp-client: NET: OUT DATA        pkt=29 bytes=508 delay=12ms
+    5582.298 ms  dp-server: NET: IN  DATA        pkt=29 bytes=508
+    5582.352 ms  dp-server: NET: OUT ACK         pkt=29 bytes=28 delay=17ms
+    5599.646 ms  dp-client: NET: IN  ACK         pkt=29 bytes=28
+    5599.673 ms  dp-client: NET: OUT DATA        pkt=30 bytes=508 delay=8ms
+    5607.907 ms  dp-server: NET: IN  DATA        pkt=30 bytes=508
+    5607.940 ms  dp-server: NET: OUT ACK         pkt=30 bytes=28 delay=4ms
+    5612.168 ms  dp-client: NET: IN  ACK         pkt=30 bytes=28
+    5612.194 ms  dp-client: NET: OUT DATA        pkt=31 bytes=508 delay=17ms
+    5629.494 ms  dp-server: NET: IN  DATA        pkt=31 bytes=508
+    5629.521 ms  dp-server: NET: OUT ACK         pkt=31 bytes=28 delay=10ms
+    5639.795 ms  dp-client: NET: IN  ACK         pkt=31 bytes=28
+    5639.830 ms  dp-client: NET: OUT DATA        pkt=32 bytes=508 delay=1ms
+    5641.034 ms  dp-server: NET: IN  DATA        pkt=32 bytes=508
+    5641.064 ms  dp-server: NET: OUT ACK         pkt=32 bytes=28 delay=3ms
+    5644.302 ms  dp-client: NET: IN  ACK         pkt=32 bytes=28
+    5644.329 ms  dp-client: NET: OUT DATA        pkt=33 bytes=508 delay=19ms
+    5663.592 ms  dp-server: NET: IN  DATA        pkt=33 bytes=508
+    5663.627 ms  dp-server: NET: OUT ACK         pkt=33 bytes=28 DROP
+    5936.343 ms  dp-client: NET: TIMEOUT DATA        pkt=33 retransmitting
+    5936.394 ms  dp-client: NET: OUT DATA        pkt=33 bytes=508 delay=15ms
+    5951.667 ms  dp-server: NET: IN  DATA        pkt=33 bytes=508
+    5951.709 ms  dp-server: NET: DUP DATA        pkt=33 already delivered, re-ACK
+    5951.714 ms  dp-server: NET: OUT ACK         pkt=33 bytes=28 delay=13ms
+    5965.044 ms  dp-client: NET: IN  ACK         pkt=33 bytes=28
+    5965.086 ms  dp-client: NET: OUT DATA        pkt=34 bytes=508 delay=7ms
+    5972.715 ms  dp-server: NET: IN  DATA        pkt=34 bytes=508
+    5972.740 ms  dp-server: NET: OUT ACK         pkt=34 bytes=28 DROP
+    6256.656 ms  dp-client: NET: TIMEOUT DATA        pkt=34 retransmitting
+    6256.711 ms  dp-client: NET: OUT DATA        pkt=34 bytes=508 delay=9ms
+    6266.113 ms  dp-server: NET: IN  DATA        pkt=34 bytes=508
+    6266.152 ms  dp-server: NET: DUP DATA        pkt=34 already delivered, re-ACK
+    6266.155 ms  dp-server: NET: OUT ACK         pkt=34 bytes=28 DROP
+    6544.293 ms  dp-client: NET: TIMEOUT DATA        pkt=34 retransmitting
+    6544.349 ms  dp-client: NET: OUT DATA        pkt=34 bytes=508
+    6544.445 ms  dp-server: NET: IN  DATA        pkt=34 bytes=508
+    6544.460 ms  dp-server: NET: DUP DATA        pkt=34 already delivered, re-ACK
+    6544.462 ms  dp-server: NET: OUT ACK         pkt=34 bytes=28 delay=4ms
+    6548.639 ms  dp-client: NET: IN  ACK         pkt=34 bytes=28
+    6548.651 ms  dp-client: NET: OUT DATA        pkt=35 bytes=508 delay=4ms
+    6552.796 ms  dp-server: NET: IN  DATA        pkt=35 bytes=508
+    6552.820 ms  dp-server: NET: OUT ACK         pkt=35 bytes=28 delay=14ms
+    6567.032 ms  dp-client: NET: IN  ACK         pkt=35 bytes=28
+    6567.067 ms  dp-client: NET: OUT DATA        pkt=36 bytes=508 DROP
+    6820.341 ms  dp-client: NET: TIMEOUT DATA        pkt=36 retransmitting
+    6820.394 ms  dp-client: NET: OUT DATA        pkt=36 bytes=508 DROP
+    7076.300 ms  dp-client: NET: TIMEOUT DATA        pkt=36 retransmitting
+    7076.341 ms  dp-client: NET: OUT DATA        pkt=36 bytes=508 delay=6ms
+    7082.570 ms  dp-server: NET: IN  DATA        pkt=36 bytes=508
+    7082.604 ms  dp-server: NET: OUT ACK         pkt=36 bytes=28 DROP
+    7344.294 ms  dp-client: NET: TIMEOUT DATA        pkt=36 retransmitting
+    7344.341 ms  dp-client: NET: OUT DATA        pkt=36 bytes=508 delay=7ms
+    7351.580 ms  dp-server: NET: IN  DATA        pkt=36 bytes=508
+    7351.615 ms  dp-server: NET: DUP DATA        pkt=36 already delivered, re-ACK
+    7351.621 ms  dp-server: NET: OUT ACK         pkt=36 bytes=28 DROP
+    7635.257 ms  dp-client: NET: TIMEOUT DATA        pkt=36 retransmitting
+    7635.302 ms  dp-client: NET: OUT DATA        pkt=36 bytes=508 delay=17ms
+    7653.968 ms  dp-server: NET: IN  DATA        pkt=36 bytes=508
+    7654.008 ms  dp-server: NET: DUP DATA        pkt=36 already delivered, re-ACK
+    7654.011 ms  dp-server: NET: OUT ACK         pkt=36 bytes=28 delay=3ms
+    7657.577 ms  dp-client: NET: IN  ACK         pkt=36 bytes=28
+    7657.605 ms  dp-client: NET: OUT DATA        pkt=37 bytes=508 delay=4ms
+    7662.091 ms  dp-server: NET: IN  DATA        pkt=37 bytes=508
+    7662.104 ms  dp-server: NET: OUT ACK         pkt=37 bytes=28 delay=14ms
+    7677.460 ms  dp-client: NET: IN  ACK         pkt=37 bytes=28
+    7677.493 ms  dp-client: NET: OUT DATA        pkt=38 bytes=508 delay=2ms
+    7679.806 ms  dp-server: NET: IN  DATA        pkt=38 bytes=508
+    7679.823 ms  dp-server: NET: OUT ACK         pkt=38 bytes=28 delay=14ms
+    7695.339 ms  dp-client: NET: IN  ACK         pkt=38 bytes=28
+    7695.391 ms  dp-client: NET: OUT DATA        pkt=39 bytes=508 delay=12ms
+    7708.620 ms  dp-server: NET: IN  DATA        pkt=39 bytes=508
+    7708.657 ms  dp-server: NET: OUT ACK         pkt=39 bytes=28 delay=18ms
+    7728.422 ms  dp-client: NET: IN  ACK         pkt=39 bytes=28
+    7728.464 ms  dp-client: NET: OUT DATA        pkt=40 bytes=508 DROP
+    8005.475 ms  dp-client: NET: TIMEOUT DATA        pkt=40 retransmitting
+    8005.520 ms  dp-client: NET: OUT DATA        pkt=40 bytes=508 delay=8ms
+    8014.490 ms  dp-server: NET: IN  DATA        pkt=40 bytes=508
+    8014.516 ms  dp-server: NET: OUT ACK         pkt=40 bytes=28 delay=4ms
+    8019.036 ms  dp-client: NET: IN  ACK         pkt=40 bytes=28
+    8019.056 ms  dp-client: NET: OUT DATA        pkt=41 bytes=508 delay=7ms
+    8026.785 ms  dp-server: NET: IN  DATA        pkt=41 bytes=508
+    8026.823 ms  dp-server: NET: OUT ACK         pkt=41 bytes=28 delay=15ms
+    8043.248 ms  dp-client: NET: IN  ACK         pkt=41 bytes=28
+    8043.272 ms  dp-client: NET: OUT DATA        pkt=42 bytes=508
+    8043.329 ms  dp-server: NET: IN  DATA        pkt=42 bytes=508
+    8043.342 ms  dp-server: NET: OUT ACK         pkt=42 bytes=28 DROP
+    8320.195 ms  dp-client: NET: TIMEOUT DATA        pkt=42 retransmitting
+    8320.322 ms  dp-client: NET: OUT DATA        pkt=42 bytes=508 delay=8ms
+    8329.370 ms  dp-server: NET: IN  DATA        pkt=42 bytes=508
+    8329.412 ms  dp-server: NET: DUP DATA        pkt=42 already delivered, re-ACK
+    8329.416 ms  dp-server: NET: OUT ACK         pkt=42 bytes=28 delay=12ms
+    8342.727 ms  dp-client: NET: IN  ACK         pkt=42 bytes=28
+    8342.770 ms  dp-client: NET: OUT DATA        pkt=43 bytes=508 delay=5ms
+    8348.446 ms  dp-server: NET: IN  DATA        pkt=43 bytes=508
+    8348.500 ms  dp-server: NET: OUT ACK         pkt=43 bytes=28 delay=5ms
+    8354.199 ms  dp-client: NET: IN  ACK         pkt=43 bytes=28
+    8354.239 ms  dp-client: NET: OUT DATA        pkt=44 bytes=508 delay=16ms
+    8371.878 ms  dp-server: NET: IN  DATA        pkt=44 bytes=508
+    8371.922 ms  dp-server: NET: OUT ACK         pkt=44 bytes=28 DROP
+    8645.218 ms  dp-client: NET: TIMEOUT DATA        pkt=44 retransmitting
+    8645.269 ms  dp-client: NET: OUT DATA        pkt=44 bytes=508 DROP
+    8918.951 ms  dp-client: NET: TIMEOUT DATA        pkt=44 retransmitting
+    8919.014 ms  dp-client: NET: OUT DATA        pkt=44 bytes=508 delay=16ms
+    8936.735 ms  dp-server: NET: IN  DATA        pkt=44 bytes=508
+    8936.786 ms  dp-server: NET: DUP DATA        pkt=44 already delivered, re-ACK
+    8936.792 ms  dp-server: NET: OUT ACK         pkt=44 bytes=28 delay=6ms
+    8943.589 ms  dp-client: NET: IN  ACK         pkt=44 bytes=28
+    8943.621 ms  dp-client: NET: OUT DATA        pkt=45 bytes=508 delay=12ms
+    8956.910 ms  dp-server: NET: IN  DATA        pkt=45 bytes=508
+    8956.936 ms  dp-server: NET: OUT ACK         pkt=45 bytes=28 delay=19ms
+    8977.876 ms  dp-client: NET: IN  ACK         pkt=45 bytes=28
+    8977.936 ms  dp-client: NET: OUT DATA        pkt=46 bytes=508 delay=8ms
+    8986.923 ms  dp-server: NET: IN  DATA        pkt=46 bytes=508
+    8986.956 ms  dp-server: NET: OUT ACK         pkt=46 bytes=28 delay=12ms
+    9000.285 ms  dp-client: NET: IN  ACK         pkt=46 bytes=28
+    9000.315 ms  dp-client: NET: OUT DATA        pkt=47 bytes=508 DROP
+    9275.112 ms  dp-client: NET: TIMEOUT DATA        pkt=47 retransmitting
+    9275.225 ms  dp-client: NET: OUT DATA        pkt=47 bytes=508 delay=13ms
+    9289.721 ms  dp-server: NET: IN  DATA        pkt=47 bytes=508
+    9289.773 ms  dp-server: NET: OUT ACK         pkt=47 bytes=28 DROP
+    9562.141 ms  dp-client: NET: TIMEOUT DATA        pkt=47 retransmitting
+    9562.209 ms  dp-client: NET: OUT DATA        pkt=47 bytes=508 delay=4ms
+    9566.821 ms  dp-server: NET: IN  DATA        pkt=47 bytes=508
+    9566.864 ms  dp-server: NET: DUP DATA        pkt=47 already delivered, re-ACK
+    9566.870 ms  dp-server: NET: OUT ACK         pkt=47 bytes=28 delay=14ms
+    9582.108 ms  dp-client: NET: IN  ACK         pkt=47 bytes=28
+    9582.138 ms  dp-client: NET: OUT DATA        pkt=48 bytes=508 delay=10ms
+    9593.070 ms  dp-server: NET: IN  DATA        pkt=48 bytes=508
+    9593.095 ms  dp-server: NET: OUT ACK         pkt=48 bytes=28 delay=3ms
+    9596.565 ms  dp-client: NET: IN  ACK         pkt=48 bytes=28
+    9596.591 ms  dp-client: NET: OUT DATA        pkt=49 bytes=508 delay=8ms
+    9605.395 ms  dp-server: NET: IN  DATA        pkt=49 bytes=508
+    9605.418 ms  dp-server: NET: OUT ACK         pkt=49 bytes=28 delay=19ms
+    9626.594 ms  dp-client: NET: IN  ACK         pkt=49 bytes=28
+    9626.653 ms  dp-client: NET: OUT DATA        pkt=50 bytes=508 delay=11ms
+    9638.804 ms  dp-server: NET: IN  DATA        pkt=50 bytes=508
+    9638.863 ms  dp-server: NET: OUT ACK         pkt=50 bytes=28 delay=14ms
+    9654.152 ms  dp-client: NET: IN  ACK         pkt=50 bytes=28
+    9654.215 ms  dp-client: NET: OUT DATA        pkt=51 bytes=508 delay=12ms
+    9667.195 ms  dp-server: NET: IN  DATA        pkt=51 bytes=508
+    9667.257 ms  dp-server: NET: OUT ACK         pkt=51 bytes=28 delay=10ms
+    9678.186 ms  dp-client: NET: IN  ACK         pkt=51 bytes=28
+    9678.238 ms  dp-client: NET: OUT DATA        pkt=52 bytes=508 delay=18ms
+    9698.349 ms  dp-server: NET: IN  DATA        pkt=52 bytes=508
+    9698.428 ms  dp-server: NET: OUT ACK         pkt=52 bytes=28 delay=3ms
+    9701.814 ms  dp-client: NET: IN  ACK         pkt=52 bytes=28
+    9701.834 ms  dp-client: NET: OUT DATA        pkt=53 bytes=508 delay=12ms
+    9715.138 ms  dp-server: NET: IN  DATA        pkt=53 bytes=508
+    9715.197 ms  dp-server: NET: OUT ACK         pkt=53 bytes=28 delay=6ms
+    9721.885 ms  dp-client: NET: IN  ACK         pkt=53 bytes=28
+    9721.912 ms  dp-client: NET: OUT DATA        pkt=54 bytes=508 delay=15ms
+    9738.196 ms  dp-server: NET: IN  DATA        pkt=54 bytes=508
+    9738.229 ms  dp-server: NET: OUT ACK         pkt=54 bytes=28 delay=15ms
+    9754.611 ms  dp-client: NET: IN  ACK         pkt=54 bytes=28
+    9754.653 ms  dp-client: NET: OUT DATA        pkt=55 bytes=508 DROP
+   10050.223 ms  dp-client: NET: TIMEOUT DATA        pkt=55 retransmitting
+   10050.269 ms  dp-client: NET: OUT DATA        pkt=55 bytes=508 delay=18ms
+   10069.816 ms  dp-server: NET: IN  DATA        pkt=55 bytes=508
+   10069.865 ms  dp-server: NET: OUT ACK         pkt=55 bytes=28 delay=12ms
+   10082.983 ms  dp-client: NET: IN  ACK         pkt=55 bytes=28
+   10083.030 ms  dp-client: NET: OUT DATA        pkt=56 bytes=508 delay=17ms
+   10101.407 ms  dp-server: NET: IN  DATA        pkt=56 bytes=508
+   10101.441 ms  dp-server: NET: OUT ACK         pkt=56 bytes=28 delay=4ms
+   10105.966 ms  dp-client: NET: IN  ACK         pkt=56 bytes=28
+   10105.982 ms  dp-client: NET: OUT DATA        pkt=57 bytes=508 DROP
+   10398.501 ms  dp-client: NET: TIMEOUT DATA        pkt=57 retransmitting
+   10398.565 ms  dp-client: NET: OUT DATA        pkt=57 bytes=508 delay=12ms
+   10411.686 ms  dp-server: NET: IN  DATA        pkt=57 bytes=508
+   10411.773 ms  dp-server: NET: OUT ACK         pkt=57 bytes=28 delay=10ms
+   10422.747 ms  dp-client: NET: IN  ACK         pkt=57 bytes=28
+   10422.780 ms  dp-client: NET: OUT DATA        pkt=58 bytes=508 delay=9ms
+   10432.747 ms  dp-server: NET: IN  DATA        pkt=58 bytes=508
+   10432.794 ms  dp-server: NET: OUT ACK         pkt=58 bytes=28 delay=2ms
+   10435.119 ms  dp-client: NET: IN  ACK         pkt=58 bytes=28
+   10435.140 ms  dp-client: NET: OUT DATA        pkt=59 bytes=508 delay=10ms
+   10446.087 ms  dp-server: NET: IN  DATA        pkt=59 bytes=508
+   10446.114 ms  dp-server: NET: OUT ACK         pkt=59 bytes=28 delay=15ms
+   10462.393 ms  dp-client: NET: IN  ACK         pkt=59 bytes=28
+   10462.428 ms  dp-client: NET: OUT DATA        pkt=60 bytes=508 delay=4ms
+   10466.969 ms  dp-server: NET: IN  DATA        pkt=60 bytes=508
+   10467.017 ms  dp-server: NET: OUT ACK         pkt=60 bytes=28 DROP
+   10739.479 ms  dp-client: NET: TIMEOUT DATA        pkt=60 retransmitting
+   10739.524 ms  dp-client: NET: OUT DATA        pkt=60 bytes=508 delay=10ms
+   10750.527 ms  dp-server: NET: IN  DATA        pkt=60 bytes=508
+   10750.560 ms  dp-server: NET: DUP DATA        pkt=60 already delivered, re-ACK
+   10750.565 ms  dp-server: NET: OUT ACK         pkt=60 bytes=28 DROP
+   11042.664 ms  dp-client: NET: TIMEOUT DATA        pkt=60 retransmitting
+   11042.723 ms  dp-client: NET: OUT DATA        pkt=60 bytes=508 delay=7ms
+   11050.436 ms  dp-server: NET: IN  DATA        pkt=60 bytes=508
+   11050.456 ms  dp-server: NET: DUP DATA        pkt=60 already delivered, re-ACK
+   11050.459 ms  dp-server: NET: OUT ACK         pkt=60 bytes=28 DROP
+   11317.624 ms  dp-client: NET: TIMEOUT DATA        pkt=60 retransmitting
+   11317.668 ms  dp-client: NET: OUT DATA        pkt=60 bytes=508 delay=6ms
+   11324.328 ms  dp-server: NET: IN  DATA        pkt=60 bytes=508
+   11324.360 ms  dp-server: NET: DUP DATA        pkt=60 already delivered, re-ACK
+   11324.363 ms  dp-server: NET: OUT ACK         pkt=60 bytes=28 delay=11ms
+   11336.340 ms  dp-client: NET: IN  ACK         pkt=60 bytes=28
+   11336.370 ms  dp-client: NET: OUT DATA        pkt=61 bytes=508 delay=2ms
+   11338.656 ms  dp-server: NET: IN  DATA        pkt=61 bytes=508
+   11338.668 ms  dp-server: NET: OUT ACK         pkt=61 bytes=28 DROP
+   11617.894 ms  dp-client: NET: TIMEOUT DATA        pkt=61 retransmitting
+   11617.955 ms  dp-client: NET: OUT DATA        pkt=61 bytes=508 delay=11ms
+   11629.981 ms  dp-server: NET: IN  DATA        pkt=61 bytes=508
+   11630.017 ms  dp-server: NET: DUP DATA        pkt=61 already delivered, re-ACK
+   11630.020 ms  dp-server: NET: OUT ACK         pkt=61 bytes=28 delay=11ms
+   11642.063 ms  dp-client: NET: IN  ACK         pkt=61 bytes=28
+   11642.092 ms  dp-client: NET: OUT DATA        pkt=62 bytes=508 DROP
+   11920.311 ms  dp-client: NET: TIMEOUT DATA        pkt=62 retransmitting
+   11920.352 ms  dp-client: NET: OUT DATA        pkt=62 bytes=508 delay=7ms
+   11927.500 ms  dp-server: NET: IN  DATA        pkt=62 bytes=508
+   11927.534 ms  dp-server: NET: OUT ACK         pkt=62 bytes=28 delay=19ms
+   11946.738 ms  dp-client: NET: IN  ACK         pkt=62 bytes=28
+   11946.772 ms  dp-client: NET: OUT DATA        pkt=63 bytes=508
+   11946.829 ms  dp-server: NET: IN  DATA        pkt=63 bytes=508
+   11946.844 ms  dp-server: NET: OUT ACK         pkt=63 bytes=28 delay=20ms
+   11967.171 ms  dp-client: NET: IN  ACK         pkt=63 bytes=28
+   11967.215 ms  dp-client: NET: OUT DATA        pkt=64 bytes=508 delay=1ms
+   11968.453 ms  dp-server: NET: IN  DATA        pkt=64 bytes=508
+   11968.478 ms  dp-server: NET: OUT ACK         pkt=64 bytes=28 delay=20ms
+   11988.756 ms  dp-client: NET: IN  ACK         pkt=64 bytes=28
+   11988.791 ms  dp-client: NET: OUT DATA        pkt=65 bytes=508 delay=3ms
+   11992.002 ms  dp-server: NET: IN  DATA        pkt=65 bytes=508
+   11992.057 ms  dp-server: NET: OUT ACK         pkt=65 bytes=28
+   11992.123 ms  dp-client: NET: IN  ACK         pkt=65 bytes=28
+   11992.135 ms  dp-client: NET: OUT DATA        pkt=66 bytes=508 DROP
+   12272.361 ms  dp-client: NET: TIMEOUT DATA        pkt=66 retransmitting
+   12272.418 ms  dp-client: NET: OUT DATA        pkt=66 bytes=508 delay=18ms
+   12290.738 ms  dp-server: NET: IN  DATA        pkt=66 bytes=508
+   12290.782 ms  dp-server: NET: OUT ACK         pkt=66 bytes=28 delay=20ms
+   12311.064 ms  dp-client: NET: IN  ACK         pkt=66 bytes=28
+   12311.109 ms  dp-client: NET: OUT DATA        pkt=67 bytes=508 delay=13ms
+   12324.451 ms  dp-server: NET: IN  DATA        pkt=67 bytes=508
+   12324.493 ms  dp-server: NET: OUT ACK         pkt=67 bytes=28 delay=20ms
+   12344.707 ms  dp-client: NET: IN  ACK         pkt=67 bytes=28
+   12344.742 ms  dp-client: NET: OUT DATA        pkt=68 bytes=508 delay=10ms
+   12355.009 ms  dp-server: NET: IN  DATA        pkt=68 bytes=508
+   12355.050 ms  dp-server: NET: OUT ACK         pkt=68 bytes=28 delay=3ms
+   12358.250 ms  dp-client: NET: IN  ACK         pkt=68 bytes=28
+   12358.274 ms  dp-client: NET: OUT DATA        pkt=69 bytes=508 delay=6ms
+   12364.450 ms  dp-server: NET: IN  DATA        pkt=69 bytes=508
+   12364.495 ms  dp-server: NET: OUT ACK         pkt=69 bytes=28 delay=1ms
+   12365.644 ms  dp-client: NET: IN  ACK         pkt=69 bytes=28
+   12365.657 ms  dp-client: NET: OUT DATA        pkt=70 bytes=508 DROP
+   12624.335 ms  dp-client: NET: TIMEOUT DATA        pkt=70 retransmitting
+   12624.388 ms  dp-client: NET: OUT DATA        pkt=70 bytes=508 delay=10ms
+   12634.686 ms  dp-server: NET: IN  DATA        pkt=70 bytes=508
+   12634.715 ms  dp-server: NET: OUT ACK         pkt=70 bytes=28 delay=14ms
+   12649.010 ms  dp-client: NET: IN  ACK         pkt=70 bytes=28
+   12649.040 ms  dp-client: NET: OUT DATA        pkt=71 bytes=508 delay=14ms
+   12663.342 ms  dp-server: NET: IN  DATA        pkt=71 bytes=508
+   12663.360 ms  dp-server: NET: OUT ACK         pkt=71 bytes=28 delay=14ms
+   12677.533 ms  dp-client: NET: IN  ACK         pkt=71 bytes=28
+   12677.546 ms  dp-client: NET: OUT DATA        pkt=72 bytes=508 delay=8ms
+   12685.718 ms  dp-server: NET: IN  DATA        pkt=72 bytes=508
+   12685.748 ms  dp-server: NET: OUT ACK         pkt=72 bytes=28 delay=6ms
+   12691.940 ms  dp-client: NET: IN  ACK         pkt=72 bytes=28
+   12691.963 ms  dp-client: NET: OUT DATA        pkt=73 bytes=508
+   12692.092 ms  dp-server: NET: IN  DATA        pkt=73 bytes=508
+   12692.114 ms  dp-server: NET: OUT ACK         pkt=73 bytes=28 delay=15ms
+   12707.421 ms  dp-client: NET: IN  ACK         pkt=73 bytes=28
+   12707.463 ms  dp-client: NET: OUT DATA        pkt=74 bytes=508 DROP
+   12976.278 ms  dp-client: NET: TIMEOUT DATA        pkt=74 retransmitting
+   12976.326 ms  dp-client: NET: OUT DATA        pkt=74 bytes=508 delay=15ms
+   12991.525 ms  dp-server: NET: IN  DATA        pkt=74 bytes=508
+   12991.563 ms  dp-server: NET: OUT ACK         pkt=74 bytes=28 DROP
+   13264.347 ms  dp-client: NET: TIMEOUT DATA        pkt=74 retransmitting
+   13264.496 ms  dp-client: NET: OUT DATA        pkt=74 bytes=508 DROP
+   13520.302 ms  dp-client: NET: TIMEOUT DATA        pkt=74 retransmitting
+   13520.350 ms  dp-client: NET: OUT DATA        pkt=74 bytes=508 delay=3ms
+   13523.584 ms  dp-server: NET: IN  DATA        pkt=74 bytes=508
+   13523.603 ms  dp-server: NET: DUP DATA        pkt=74 already delivered, re-ACK
+   13523.607 ms  dp-server: NET: OUT ACK         pkt=74 bytes=28 delay=5ms
+   13528.687 ms  dp-client: NET: IN  ACK         pkt=74 bytes=28
+   13528.699 ms  dp-client: NET: OUT DATA        pkt=75 bytes=508 delay=12ms
+   13540.912 ms  dp-server: NET: IN  DATA        pkt=75 bytes=508
+   13540.948 ms  dp-server: NET: OUT ACK         pkt=75 bytes=28 delay=17ms
+   13558.161 ms  dp-client: NET: IN  ACK         pkt=75 bytes=28
+   13558.198 ms  dp-client: NET: OUT DATA        pkt=76 bytes=508 delay=16ms
+   13574.490 ms  dp-server: NET: IN  DATA        pkt=76 bytes=508
+   13574.539 ms  dp-server: NET: OUT ACK         pkt=76 bytes=28
+   13574.658 ms  dp-client: NET: IN  ACK         pkt=76 bytes=28
+   13574.688 ms  dp-client: NET: OUT DATA        pkt=77 bytes=508 DROP
+   13840.284 ms  dp-client: NET: TIMEOUT DATA        pkt=77 retransmitting
+   13840.341 ms  dp-client: NET: OUT DATA        pkt=77 bytes=508 delay=17ms
+   13857.528 ms  dp-server: NET: IN  DATA        pkt=77 bytes=508
+   13857.573 ms  dp-server: NET: OUT ACK         pkt=77 bytes=28 delay=8ms
+   13865.765 ms  dp-client: NET: IN  ACK         pkt=77 bytes=28
+   13865.799 ms  dp-client: NET: OUT DATA        pkt=78 bytes=508 delay=13ms
+   13879.160 ms  dp-server: NET: IN  DATA        pkt=78 bytes=508
+   13879.201 ms  dp-server: NET: OUT ACK         pkt=78 bytes=28 DROP
+   14160.288 ms  dp-client: NET: TIMEOUT DATA        pkt=78 retransmitting
+   14160.333 ms  dp-client: NET: OUT DATA        pkt=78 bytes=508 DROP
+   14416.291 ms  dp-client: NET: TIMEOUT DATA        pkt=78 retransmitting
+   14416.336 ms  dp-client: NET: OUT DATA        pkt=78 bytes=508 delay=5ms
+   14421.528 ms  dp-server: NET: IN  DATA        pkt=78 bytes=508
+   14421.559 ms  dp-server: NET: DUP DATA        pkt=78 already delivered, re-ACK
+   14421.564 ms  dp-server: NET: OUT ACK         pkt=78 bytes=28 DROP
+   14704.295 ms  dp-client: NET: TIMEOUT DATA        pkt=78 retransmitting
+   14704.373 ms  dp-client: NET: OUT DATA        pkt=78 bytes=508 DROP
+   14960.312 ms  dp-client: NET: TIMEOUT DATA        pkt=78 retransmitting
+   14960.366 ms  dp-client: NET: OUT DATA        pkt=78 bytes=508 delay=5ms
+   14965.523 ms  dp-server: NET: IN  DATA        pkt=78 bytes=508
+   14965.543 ms  dp-server: NET: DUP DATA        pkt=78 already delivered, re-ACK
+   14965.547 ms  dp-server: NET: OUT ACK         pkt=78 bytes=28 delay=6ms
+   14971.710 ms  dp-client: NET: IN  ACK         pkt=78 bytes=28
+   14971.739 ms  dp-client: NET: OUT DATA        pkt=79 bytes=508 delay=9ms
+   14980.871 ms  dp-server: NET: IN  DATA        pkt=79 bytes=508
+   14980.901 ms  dp-server: NET: OUT ACK         pkt=79 bytes=28 delay=18ms
+   14999.111 ms  dp-client: NET: IN  ACK         pkt=79 bytes=28
+   14999.149 ms  dp-client: NET: OUT DATA        pkt=80 bytes=508 delay=15ms
+   15014.455 ms  dp-server: NET: IN  DATA        pkt=80 bytes=508
+   15014.491 ms  dp-server: NET: OUT ACK         pkt=80 bytes=28 delay=3ms
+   15017.674 ms  dp-client: NET: IN  ACK         pkt=80 bytes=28
+   15017.711 ms  dp-client: NET: OUT DATA        pkt=81 bytes=508 delay=1ms
+   15018.928 ms  dp-server: NET: IN  DATA        pkt=81 bytes=508
+   15018.941 ms  dp-server: NET: OUT ACK         pkt=81 bytes=28 DROP
+   15280.368 ms  dp-client: NET: TIMEOUT DATA        pkt=81 retransmitting
+   15280.431 ms  dp-client: NET: OUT DATA        pkt=81 bytes=508 delay=16ms
+   15296.688 ms  dp-server: NET: IN  DATA        pkt=81 bytes=508
+   15296.727 ms  dp-server: NET: DUP DATA        pkt=81 already delivered, re-ACK
+   15296.732 ms  dp-server: NET: OUT ACK         pkt=81 bytes=28 delay=13ms
+   15310.031 ms  dp-client: NET: IN  ACK         pkt=81 bytes=28
+   15310.083 ms  dp-client: NET: OUT DATA        pkt=82 bytes=508 delay=10ms
+   15320.277 ms  dp-server: NET: IN  DATA        pkt=82 bytes=508
+   15320.308 ms  dp-server: NET: OUT ACK         pkt=82 bytes=28 delay=16ms
+   15336.589 ms  dp-client: NET: IN  ACK         pkt=82 bytes=28
+   15336.638 ms  dp-client: NET: OUT DATA        pkt=83 bytes=508 delay=6ms
+   15342.845 ms  dp-server: NET: IN  DATA        pkt=83 bytes=508
+   15342.868 ms  dp-server: NET: OUT ACK         pkt=83 bytes=28 delay=11ms
+   15354.053 ms  dp-client: NET: IN  ACK         pkt=83 bytes=28
+   15354.094 ms  dp-client: NET: OUT DATA        pkt=84 bytes=508 DROP
+   15632.475 ms  dp-client: NET: TIMEOUT DATA        pkt=84 retransmitting
+   15632.541 ms  dp-client: NET: OUT DATA        pkt=84 bytes=508 delay=9ms
+   15642.897 ms  dp-server: NET: IN  DATA        pkt=84 bytes=508
+   15642.937 ms  dp-server: NET: OUT ACK         pkt=84 bytes=28 DROP
+   15920.357 ms  dp-client: NET: TIMEOUT DATA        pkt=84 retransmitting
+   15920.422 ms  dp-client: NET: OUT DATA        pkt=84 bytes=508 delay=1ms
+   15921.660 ms  dp-server: NET: IN  DATA        pkt=84 bytes=508
+   15921.689 ms  dp-server: NET: DUP DATA        pkt=84 already delivered, re-ACK
+   15921.695 ms  dp-server: NET: OUT ACK         pkt=84 bytes=28 delay=2ms
+   15923.945 ms  dp-client: NET: IN  ACK         pkt=84 bytes=28
+   15923.955 ms  dp-client: NET: OUT DATA        pkt=85 bytes=508 delay=7ms
+   15931.192 ms  dp-server: NET: IN  DATA        pkt=85 bytes=508
+   15931.214 ms  dp-server: NET: OUT ACK         pkt=85 bytes=28 delay=5ms
+   15936.450 ms  dp-client: NET: IN  ACK         pkt=85 bytes=28
+   15936.461 ms  dp-client: NET: OUT DATA        pkt=86 bytes=508 delay=15ms
+   15951.614 ms  dp-server: NET: IN  DATA        pkt=86 bytes=508
+   15951.649 ms  dp-server: NET: OUT ACK         pkt=86 bytes=28 delay=14ms
+   15965.888 ms  dp-client: NET: IN  ACK         pkt=86 bytes=28
+   15965.906 ms  dp-client: NET: OUT DATA        pkt=87 bytes=508 delay=11ms
+   15977.193 ms  dp-server: NET: IN  DATA        pkt=87 bytes=508
+   15977.222 ms  dp-server: NET: OUT ACK         pkt=87 bytes=28 delay=2ms
+   15979.414 ms  dp-client: NET: IN  ACK         pkt=87 bytes=28
+   15979.432 ms  dp-client: NET: OUT DATA        pkt=88 bytes=508 delay=19ms
+   15998.866 ms  dp-server: NET: IN  DATA        pkt=88 bytes=508
+   15998.917 ms  dp-server: NET: OUT ACK         pkt=88 bytes=28 delay=13ms
+   16012.278 ms  dp-client: NET: IN  ACK         pkt=88 bytes=28
+   16012.329 ms  dp-client: NET: OUT DATA        pkt=89 bytes=508 DROP
+   16272.330 ms  dp-client: NET: TIMEOUT DATA        pkt=89 retransmitting
+   16272.384 ms  dp-client: NET: OUT DATA        pkt=89 bytes=508 delay=2ms
+   16274.585 ms  dp-server: NET: IN  DATA        pkt=89 bytes=508
+   16274.607 ms  dp-server: NET: OUT ACK         pkt=89 bytes=28 delay=9ms
+   16283.851 ms  dp-client: NET: IN  ACK         pkt=89 bytes=28
+   16283.877 ms  dp-client: NET: OUT DATA        pkt=90 bytes=508 delay=13ms
+   16297.138 ms  dp-server: NET: IN  DATA        pkt=90 bytes=508
+   16297.184 ms  dp-server: NET: OUT ACK         pkt=90 bytes=28 delay=16ms
+   16313.470 ms  dp-client: NET: IN  ACK         pkt=90 bytes=28
+   16313.515 ms  dp-client: NET: OUT DATA        pkt=91 bytes=508 delay=9ms
+   16322.685 ms  dp-server: NET: IN  DATA        pkt=91 bytes=508
+   16322.710 ms  dp-server: NET: OUT ACK         pkt=91 bytes=28 delay=18ms
+   16340.909 ms  dp-client: NET: IN  ACK         pkt=91 bytes=28
+   16340.929 ms  dp-client: NET: OUT DATA        pkt=92 bytes=508 delay=15ms
+   16356.265 ms  dp-server: NET: IN  DATA        pkt=92 bytes=508
+   16356.311 ms  dp-server: NET: OUT ACK         pkt=92 bytes=28 delay=12ms
+   16368.583 ms  dp-client: NET: IN  ACK         pkt=92 bytes=28
+   16368.617 ms  dp-client: NET: OUT DATA        pkt=93 bytes=508 delay=7ms
+   16375.792 ms  dp-server: NET: IN  DATA        pkt=93 bytes=508
+   16375.827 ms  dp-server: NET: OUT ACK         pkt=93 bytes=28 delay=16ms
+   16391.994 ms  dp-client: NET: IN  ACK         pkt=93 bytes=28
+   16392.015 ms  dp-client: NET: OUT DATA        pkt=94 bytes=508 delay=11ms
+   16403.297 ms  dp-server: NET: IN  DATA        pkt=94 bytes=508
+   16403.358 ms  dp-server: NET: OUT ACK         pkt=94 bytes=28 DROP
+   16657.032 ms  dp-client: NET: TIMEOUT DATA        pkt=94 retransmitting
+   16657.091 ms  dp-client: NET: OUT DATA        pkt=94 bytes=508 delay=7ms
+   16664.454 ms  dp-server: NET: IN  DATA        pkt=94 bytes=508
+   16664.492 ms  dp-server: NET: DUP DATA        pkt=94 already delivered, re-ACK
+   16664.495 ms  dp-server: NET: OUT ACK         pkt=94 bytes=28 delay=19ms
+   16683.882 ms  dp-client: NET: IN  ACK         pkt=94 bytes=28
+   16683.927 ms  dp-client: NET: OUT DATA        pkt=95 bytes=508 delay=18ms
+   16702.115 ms  dp-server: NET: IN  DATA        pkt=95 bytes=508
+   16702.143 ms  dp-server: NET: OUT ACK         pkt=95 bytes=28 DROP
+   16976.385 ms  dp-client: NET: TIMEOUT DATA        pkt=95 retransmitting
+   16976.442 ms  dp-client: NET: OUT DATA        pkt=95 bytes=508 delay=2ms
+   16978.817 ms  dp-server: NET: IN  DATA        pkt=95 bytes=508
+   16978.846 ms  dp-server: NET: DUP DATA        pkt=95 already delivered, re-ACK
+   16978.850 ms  dp-server: NET: OUT ACK         pkt=95 bytes=28 delay=9ms
+   16988.788 ms  dp-client: NET: IN  ACK         pkt=95 bytes=28
+   16988.876 ms  dp-client: NET: OUT DATA        pkt=96 bytes=508 delay=20ms
+   17009.226 ms  dp-server: NET: IN  DATA        pkt=96 bytes=508
+   17009.266 ms  dp-server: NET: OUT ACK         pkt=96 bytes=28 delay=8ms
+   17017.562 ms  dp-client: NET: IN  ACK         pkt=96 bytes=28
+   17017.578 ms  dp-client: NET: OUT DATA        pkt=97 bytes=508 delay=1ms
+   17018.921 ms  dp-server: NET: IN  DATA        pkt=97 bytes=508
+   17018.954 ms  dp-server: NET: OUT ACK         pkt=97 bytes=28 delay=1ms
+   17020.127 ms  dp-client: NET: IN  ACK         pkt=97 bytes=28
+   17020.134 ms  dp-client: NET: OUT DATA        pkt=98 bytes=508 delay=14ms
+   17034.958 ms  dp-server: NET: IN  DATA        pkt=98 bytes=508
+   17035.041 ms  dp-server: NET: OUT ACK         pkt=98 bytes=28 delay=20ms
+   17055.386 ms  dp-client: NET: IN  ACK         pkt=98 bytes=28
+   17055.425 ms  dp-client: NET: OUT DATA        pkt=99 bytes=508 delay=13ms
+   17068.640 ms  dp-server: NET: IN  DATA        pkt=99 bytes=508
+   17068.671 ms  dp-server: NET: OUT ACK         pkt=99 bytes=28 delay=15ms
+   17083.974 ms  dp-client: NET: IN  ACK         pkt=99 bytes=28
+   17084.015 ms  dp-client: NET: OUT DATA        pkt=100 bytes=508 DROP
+   17360.371 ms  dp-client: NET: TIMEOUT DATA        pkt=100 retransmitting
+   17360.432 ms  dp-client: NET: OUT DATA        pkt=100 bytes=508 delay=18ms
+   17378.903 ms  dp-server: NET: IN  DATA        pkt=100 bytes=508
+   17378.958 ms  dp-server: NET: OUT ACK         pkt=100 bytes=28 delay=10ms
+   17389.240 ms  dp-client: NET: IN  ACK         pkt=100 bytes=28
+   17389.266 ms  dp-client: NET: OUT DATA        pkt=101 bytes=508 DROP
+   17648.362 ms  dp-client: NET: TIMEOUT DATA        pkt=101 retransmitting
+   17648.419 ms  dp-client: NET: OUT DATA        pkt=101 bytes=508 delay=2ms
+   17650.625 ms  dp-server: NET: IN  DATA        pkt=101 bytes=508
+   17650.648 ms  dp-server: NET: OUT ACK         pkt=101 bytes=28 delay=6ms
+   17656.908 ms  dp-client: NET: IN  ACK         pkt=101 bytes=28
+   17656.920 ms  dp-client: NET: OUT DATA        pkt=102 bytes=508 delay=17ms
+   17674.311 ms  dp-server: NET: IN  DATA        pkt=102 bytes=508
+   17674.351 ms  dp-server: NET: OUT ACK         pkt=102 bytes=28 DROP
+   17937.181 ms  dp-client: NET: TIMEOUT DATA        pkt=102 retransmitting
+   17937.239 ms  dp-client: NET: OUT DATA        pkt=102 bytes=508 delay=1ms
+   17938.574 ms  dp-server: NET: IN  DATA        pkt=102 bytes=508
+   17938.604 ms  dp-server: NET: DUP DATA        pkt=102 already delivered, re-ACK
+   17938.610 ms  dp-server: NET: OUT ACK         pkt=102 bytes=28 delay=17ms
+   17955.957 ms  dp-client: NET: IN  ACK         pkt=102 bytes=28
+   17955.987 ms  dp-client: NET: OUT DATA        pkt=103 bytes=508 delay=14ms
+   17970.927 ms  dp-server: NET: IN  DATA        pkt=103 bytes=508
+   17971.004 ms  dp-server: NET: OUT ACK         pkt=103 bytes=28 delay=16ms
+   17987.827 ms  dp-client: NET: IN  ACK         pkt=103 bytes=28
+   17987.880 ms  dp-client: NET: OUT DATA        pkt=104 bytes=508 delay=7ms
+   17995.089 ms  dp-server: NET: IN  DATA        pkt=104 bytes=508
+   17995.123 ms  dp-server: NET: OUT ACK         pkt=104 bytes=28 DROP
+   18256.322 ms  dp-client: NET: TIMEOUT DATA        pkt=104 retransmitting
+   18256.386 ms  dp-client: NET: OUT DATA        pkt=104 bytes=508 delay=13ms
+   18269.622 ms  dp-server: NET: IN  DATA        pkt=104 bytes=508
+   18269.655 ms  dp-server: NET: DUP DATA        pkt=104 already delivered, re-ACK
+   18269.659 ms  dp-server: NET: OUT ACK         pkt=104 bytes=28 delay=10ms
+   18279.833 ms  dp-client: NET: IN  ACK         pkt=104 bytes=28
+   18279.852 ms  dp-client: NET: OUT DATA        pkt=105 bytes=508 delay=1ms
+   18281.121 ms  dp-server: NET: IN  DATA        pkt=105 bytes=508
+   18281.150 ms  dp-server: NET: OUT ACK         pkt=105 bytes=28 delay=18ms
+   18299.568 ms  dp-client: NET: IN  ACK         pkt=105 bytes=28
+   18299.611 ms  dp-client: NET: OUT DATA        pkt=106 bytes=508 delay=16ms
+   18316.045 ms  dp-server: NET: IN  DATA        pkt=106 bytes=508
+   18316.106 ms  dp-server: NET: OUT ACK         pkt=106 bytes=28 DROP
+   18576.716 ms  dp-client: NET: TIMEOUT DATA        pkt=106 retransmitting
+   18576.832 ms  dp-client: NET: OUT DATA        pkt=106 bytes=508 delay=8ms
+   18585.785 ms  dp-server: NET: IN  DATA        pkt=106 bytes=508
+   18585.844 ms  dp-server: NET: DUP DATA        pkt=106 already delivered, re-ACK
+   18585.852 ms  dp-server: NET: OUT ACK         pkt=106 bytes=28 DROP
+   18864.741 ms  dp-client: NET: TIMEOUT DATA        pkt=106 retransmitting
+   18864.800 ms  dp-client: NET: OUT DATA        pkt=106 bytes=508 delay=19ms
+   18884.215 ms  dp-server: NET: IN  DATA        pkt=106 bytes=508
+   18884.365 ms  dp-server: NET: DUP DATA        pkt=106 already delivered, re-ACK
+   18884.375 ms  dp-server: NET: OUT ACK         pkt=106 bytes=28 delay=6ms
+   18890.655 ms  dp-client: NET: IN  ACK         pkt=106 bytes=28
+   18890.683 ms  dp-client: NET: OUT DATA        pkt=107 bytes=508 DROP
+   19152.809 ms  dp-client: NET: TIMEOUT DATA        pkt=107 retransmitting
+   19152.876 ms  dp-client: NET: OUT DATA        pkt=107 bytes=508 delay=20ms
+   19173.327 ms  dp-server: NET: IN  DATA        pkt=107 bytes=508
+   19173.379 ms  dp-server: NET: OUT ACK         pkt=107 bytes=28 delay=9ms
+   19182.831 ms  dp-client: NET: IN  ACK         pkt=107 bytes=28
+   19182.890 ms  dp-client: NET: OUT DATA        pkt=108 bytes=508 delay=14ms
+   19197.161 ms  dp-server: NET: IN  DATA        pkt=108 bytes=508
+   19197.207 ms  dp-server: NET: OUT ACK         pkt=108 bytes=28 delay=6ms
+   19203.495 ms  dp-client: NET: IN  ACK         pkt=108 bytes=28
+   19203.524 ms  dp-client: NET: OUT DATA        pkt=109 bytes=508 delay=17ms
+   19221.463 ms  dp-server: NET: IN  DATA        pkt=109 bytes=508
+   19221.522 ms  dp-server: NET: OUT ACK         pkt=109 bytes=28 delay=7ms
+   19228.837 ms  dp-client: NET: IN  ACK         pkt=109 bytes=28
+   19228.866 ms  dp-client: NET: OUT DATA        pkt=110 bytes=508 DROP
+   19504.480 ms  dp-client: NET: TIMEOUT DATA        pkt=110 retransmitting
+   19504.539 ms  dp-client: NET: OUT DATA        pkt=110 bytes=508 delay=15ms
+   19519.897 ms  dp-server: NET: IN  DATA        pkt=110 bytes=508
+   19519.924 ms  dp-server: NET: OUT ACK         pkt=110 bytes=28 delay=17ms
+   19537.396 ms  dp-client: NET: IN  ACK         pkt=110 bytes=28
+   19537.441 ms  dp-client: NET: OUT DATA        pkt=111 bytes=508 DROP
+   19793.020 ms  dp-client: NET: TIMEOUT DATA        pkt=111 retransmitting
+   19793.081 ms  dp-client: NET: OUT DATA        pkt=111 bytes=508 delay=15ms
+   19808.390 ms  dp-server: NET: IN  DATA        pkt=111 bytes=508
+   19808.478 ms  dp-server: NET: OUT ACK         pkt=111 bytes=28 DROP
+   20080.623 ms  dp-client: NET: TIMEOUT DATA        pkt=111 retransmitting
+   20080.748 ms  dp-client: NET: OUT DATA        pkt=111 bytes=508 delay=5ms
+   20085.952 ms  dp-server: NET: IN  DATA        pkt=111 bytes=508
+   20085.970 ms  dp-server: NET: DUP DATA        pkt=111 already delivered, re-ACK
+   20085.974 ms  dp-server: NET: OUT ACK         pkt=111 bytes=28 delay=17ms
+   20103.301 ms  dp-client: NET: IN  ACK         pkt=111 bytes=28
+   20103.335 ms  dp-client: NET: OUT DATA        pkt=112 bytes=508 delay=3ms
+   20106.628 ms  dp-server: NET: IN  DATA        pkt=112 bytes=508
+   20106.655 ms  dp-server: NET: OUT ACK         pkt=112 bytes=28 delay=1ms
+   20107.828 ms  dp-client: NET: IN  ACK         pkt=112 bytes=28
+   20107.835 ms  dp-client: NET: OUT DATA        pkt=113 bytes=508 delay=3ms
+   20111.144 ms  dp-server: NET: IN  DATA        pkt=113 bytes=508
+   20111.169 ms  dp-server: NET: OUT ACK         pkt=113 bytes=28 DROP
+   20368.911 ms  dp-client: NET: TIMEOUT DATA        pkt=113 retransmitting
+   20368.957 ms  dp-client: NET: OUT DATA        pkt=113 bytes=508 delay=15ms
+   20384.429 ms  dp-server: NET: IN  DATA        pkt=113 bytes=508
+   20384.478 ms  dp-server: NET: DUP DATA        pkt=113 already delivered, re-ACK
+   20384.486 ms  dp-server: NET: OUT ACK         pkt=113 bytes=28 delay=10ms
+   20394.836 ms  dp-client: NET: IN  ACK         pkt=113 bytes=28
+   20394.869 ms  dp-client: NET: OUT DATA        pkt=114 bytes=508 delay=10ms
+   20405.216 ms  dp-server: NET: IN  DATA        pkt=114 bytes=508
+   20405.249 ms  dp-server: NET: OUT ACK         pkt=114 bytes=28 delay=13ms
+   20418.531 ms  dp-client: NET: IN  ACK         pkt=114 bytes=28
+   20418.561 ms  dp-client: NET: OUT DATA        pkt=115 bytes=508 delay=3ms
+   20421.806 ms  dp-server: NET: IN  DATA        pkt=115 bytes=508
+   20421.838 ms  dp-server: NET: OUT ACK         pkt=115 bytes=28
+   20421.929 ms  dp-client: NET: IN  ACK         pkt=115 bytes=28
+   20421.939 ms  dp-client: NET: OUT DATA        pkt=116 bytes=508 DROP
+   20688.997 ms  dp-client: NET: TIMEOUT DATA        pkt=116 retransmitting
+   20689.059 ms  dp-client: NET: OUT DATA        pkt=116 bytes=508 delay=20ms
+   20709.952 ms  dp-server: NET: IN  DATA        pkt=116 bytes=508
+   20710.011 ms  dp-server: NET: OUT ACK         pkt=116 bytes=28 delay=9ms
+   20719.349 ms  dp-client: NET: IN  ACK         pkt=116 bytes=28
+   20719.375 ms  dp-client: NET: OUT DATA        pkt=117 bytes=508 delay=20ms
+   20739.802 ms  dp-server: NET: IN  DATA        pkt=117 bytes=508
+   20739.832 ms  dp-server: NET: OUT ACK         pkt=117 bytes=28 delay=7ms
+   20747.227 ms  dp-client: NET: IN  ACK         pkt=117 bytes=28
+   20747.282 ms  dp-client: NET: OUT DATA        pkt=118 bytes=508 DROP
+   21009.254 ms  dp-client: NET: TIMEOUT DATA        pkt=118 retransmitting
+   21009.309 ms  dp-client: NET: OUT DATA        pkt=118 bytes=508 delay=20ms
+   21029.640 ms  dp-server: NET: IN  DATA        pkt=118 bytes=508
+   21029.683 ms  dp-server: NET: OUT ACK         pkt=118 bytes=28 delay=12ms
+   21042.300 ms  dp-client: NET: IN  ACK         pkt=118 bytes=28
+   21042.362 ms  dp-client: NET: OUT DATA        pkt=119 bytes=508 DROP
+   21297.093 ms  dp-client: NET: TIMEOUT DATA        pkt=119 retransmitting
+   21297.142 ms  dp-client: NET: OUT DATA        pkt=119 bytes=508 delay=13ms
+   21310.465 ms  dp-server: NET: IN  DATA        pkt=119 bytes=508
+   21310.518 ms  dp-server: NET: OUT ACK         pkt=119 bytes=28 delay=17ms
+   21327.903 ms  dp-client: NET: IN  ACK         pkt=119 bytes=28
+   21327.946 ms  dp-client: NET: OUT DATA        pkt=120 bytes=508 delay=19ms
+   21347.429 ms  dp-server: NET: IN  DATA        pkt=120 bytes=508
+   21347.510 ms  dp-server: NET: OUT ACK         pkt=120 bytes=28 delay=13ms
+   21360.853 ms  dp-client: NET: IN  ACK         pkt=120 bytes=28
+   21360.885 ms  dp-client: NET: OUT DATA        pkt=121 bytes=508 delay=6ms
+   21367.523 ms  dp-server: NET: IN  DATA        pkt=121 bytes=508
+   21367.611 ms  dp-server: NET: OUT ACK         pkt=121 bytes=28 delay=11ms
+   21379.025 ms  dp-client: NET: IN  ACK         pkt=121 bytes=28
+   21379.079 ms  dp-client: NET: OUT DATA        pkt=122 bytes=508 delay=9ms
+   21388.432 ms  dp-server: NET: IN  DATA        pkt=122 bytes=508
+   21388.474 ms  dp-server: NET: OUT ACK         pkt=122 bytes=28 delay=17ms
+   21405.963 ms  dp-client: NET: IN  ACK         pkt=122 bytes=28
+   21406.019 ms  dp-client: NET: OUT DATA        pkt=123 bytes=508 delay=5ms
+   21411.528 ms  dp-server: NET: IN  DATA        pkt=123 bytes=508
+   21411.588 ms  dp-server: NET: OUT ACK         pkt=123 bytes=28 delay=18ms
+   21430.126 ms  dp-client: NET: IN  ACK         pkt=123 bytes=28
+   21430.178 ms  dp-client: NET: OUT DATA        pkt=124 bytes=508 delay=1ms
+   21431.870 ms  dp-server: NET: IN  DATA        pkt=124 bytes=508
+   21431.938 ms  dp-server: NET: OUT ACK         pkt=124 bytes=28 delay=8ms
+   21440.436 ms  dp-client: NET: IN  ACK         pkt=124 bytes=28
+   21440.487 ms  dp-client: NET: OUT DATA        pkt=125 bytes=508 DROP
+   21713.741 ms  dp-client: NET: TIMEOUT DATA        pkt=125 retransmitting
+   21713.845 ms  dp-client: NET: OUT DATA        pkt=125 bytes=508 delay=7ms
+   21721.215 ms  dp-server: NET: IN  DATA        pkt=125 bytes=508
+   21721.244 ms  dp-server: NET: OUT ACK         pkt=125 bytes=28 delay=8ms
+   21729.975 ms  dp-client: NET: IN  ACK         pkt=125 bytes=28
+   21730.163 ms  dp-client: NET: OUT DATA        pkt=126 bytes=508 DROP
+   22001.398 ms  dp-client: NET: TIMEOUT DATA        pkt=126 retransmitting
+   22001.458 ms  dp-client: NET: OUT DATA        pkt=126 bytes=508 delay=2ms
+   22003.785 ms  dp-server: NET: IN  DATA        pkt=126 bytes=508
+   22003.801 ms  dp-server: NET: OUT ACK         pkt=126 bytes=28 DROP
+   22256.299 ms  dp-client: NET: TIMEOUT DATA        pkt=126 retransmitting
+   22256.339 ms  dp-client: NET: OUT DATA        pkt=126 bytes=508 delay=16ms
+   22272.548 ms  dp-server: NET: IN  DATA        pkt=126 bytes=508
+   22272.592 ms  dp-server: NET: DUP DATA        pkt=126 already delivered, re-ACK
+   22272.598 ms  dp-server: NET: OUT ACK         pkt=126 bytes=28 delay=16ms
+   22288.846 ms  dp-client: NET: IN  ACK         pkt=126 bytes=28
+   22288.892 ms  dp-client: NET: OUT DATA        pkt=127 bytes=508 delay=18ms
+   22307.201 ms  dp-server: NET: IN  DATA        pkt=127 bytes=508
+   22307.240 ms  dp-server: NET: OUT ACK         pkt=127 bytes=28 delay=9ms
+   22317.084 ms  dp-client: NET: IN  ACK         pkt=127 bytes=28
+   22317.135 ms  dp-client: NET: OUT DATA        pkt=128 bytes=508 DROP
+   22576.333 ms  dp-client: NET: TIMEOUT DATA        pkt=128 retransmitting
+   22576.392 ms  dp-client: NET: OUT DATA        pkt=128 bytes=508 delay=17ms
+   22593.618 ms  dp-server: NET: IN  DATA        pkt=128 bytes=508
+   22593.651 ms  dp-server: NET: OUT ACK         pkt=128 bytes=28 delay=2ms
+   22595.914 ms  dp-client: NET: IN  ACK         pkt=128 bytes=28
+   22595.923 ms  dp-client: NET: OUT DATA        pkt=129 bytes=508 delay=11ms
+   22607.783 ms  dp-server: NET: IN  DATA        pkt=129 bytes=508
+   22607.838 ms  dp-server: NET: OUT ACK         pkt=129 bytes=28 DROP
+   22864.356 ms  dp-client: NET: TIMEOUT DATA        pkt=129 retransmitting
+   22864.415 ms  dp-client: NET: OUT DATA        pkt=129 bytes=508 delay=7ms
+   22871.719 ms  dp-server: NET: IN  DATA        pkt=129 bytes=508
+   22871.769 ms  dp-server: NET: DUP DATA        pkt=129 already delivered, re-ACK
+   22871.774 ms  dp-server: NET: OUT ACK         pkt=129 bytes=28 delay=16ms
+   22888.000 ms  dp-client: NET: IN  ACK         pkt=129 bytes=28
+   22888.020 ms  dp-client: NET: OUT DATA        pkt=130 bytes=508 delay=4ms
+   22892.315 ms  dp-server: NET: IN  DATA        pkt=130 bytes=508
+   22892.338 ms  dp-server: NET: OUT ACK         pkt=130 bytes=28 delay=8ms
+   22900.500 ms  dp-client: NET: IN  ACK         pkt=130 bytes=28
+   22900.518 ms  dp-client: NET: OUT DATA        pkt=131 bytes=508 DROP
+   23184.345 ms  dp-client: NET: TIMEOUT DATA        pkt=131 retransmitting
+   23184.405 ms  dp-client: NET: OUT DATA        pkt=131 bytes=508 delay=9ms
+   23193.620 ms  dp-server: NET: IN  DATA        pkt=131 bytes=508
+   23193.652 ms  dp-server: NET: OUT ACK         pkt=131 bytes=28 delay=17ms
+   23210.967 ms  dp-client: NET: IN  ACK         pkt=131 bytes=28
+   23211.017 ms  dp-client: NET: OUT DATA        pkt=132 bytes=508 DROP
+   23472.361 ms  dp-client: NET: TIMEOUT DATA        pkt=132 retransmitting
+   23472.428 ms  dp-client: NET: OUT DATA        pkt=132 bytes=508 delay=15ms
+   23487.707 ms  dp-server: NET: IN  DATA        pkt=132 bytes=508
+   23487.757 ms  dp-server: NET: OUT ACK         pkt=132 bytes=28 delay=19ms
+   23506.959 ms  dp-client: NET: IN  ACK         pkt=132 bytes=28
+   23506.980 ms  dp-client: NET: OUT DATA        pkt=133 bytes=508 delay=10ms
+   23517.210 ms  dp-server: NET: IN  DATA        pkt=133 bytes=508
+   23517.227 ms  dp-server: NET: OUT ACK         pkt=133 bytes=28 delay=14ms
+   23531.448 ms  dp-client: NET: IN  ACK         pkt=133 bytes=28
+   23531.482 ms  dp-client: NET: OUT DATA        pkt=134 bytes=508 delay=17ms
+   23548.667 ms  dp-server: NET: IN  DATA        pkt=134 bytes=508
+   23548.685 ms  dp-server: NET: OUT ACK         pkt=134 bytes=28 delay=4ms
+   23552.835 ms  dp-client: NET: IN  ACK         pkt=134 bytes=28
+   23552.854 ms  dp-client: NET: OUT DATA        pkt=135 bytes=508 delay=10ms
+   23563.117 ms  dp-server: NET: IN  DATA        pkt=135 bytes=508
+   23563.146 ms  dp-server: NET: OUT ACK         pkt=135 bytes=28 delay=18ms
+   23581.510 ms  dp-client: NET: IN  ACK         pkt=135 bytes=28
+   23581.569 ms  dp-client: NET: OUT DATA        pkt=136 bytes=508 delay=7ms
+   23588.865 ms  dp-server: NET: IN  DATA        pkt=136 bytes=508
+   23588.895 ms  dp-server: NET: OUT ACK         pkt=136 bytes=28 delay=6ms
+   23595.191 ms  dp-client: NET: IN  ACK         pkt=136 bytes=28
+   23595.218 ms  dp-client: NET: OUT DATA        pkt=137 bytes=284 delay=3ms
+   23598.370 ms  dp-server: NET: IN  DATA        pkt=137 bytes=284
+   23598.396 ms  dp-server: NET: OUT ACK         pkt=137 bytes=28 delay=7ms
+   23605.690 ms  dp-client: NET: IN  ACK         pkt=137 bytes=28
+   23605.726 ms  dp-client: NET: OUT CLOSE       pkt=138 bytes=28 delay=18ms
+   23624.979 ms  dp-server: NET: IN  CLOSE       pkt=138 bytes=28
+   23625.069 ms  dp-server: NET: OUT CLOSE_ACK   pkt=138 bytes=28 delay=14ms
+   23639.698 ms  dp-client: NET: IN  CLOSE_ACK   pkt=138 bytes=28

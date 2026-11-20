@@ -1,0 +1,47 @@
+Part 1 evidence summary
+Generated: Thu Nov 19 22:56:34 EST 2026
+
+DREXEL_ID=erm327
+DATA_DROP=8
+ACK_DROP=35
+SIZE_KB=88
+DELAY=10
+
+== Test suite ==
+test: clean PASS
+test: loss10 PASS
+test: delay20 PASS
+test: both20 PASS
+test: loss50 PASS
+test: slowack PASS
+test: all reference tests PASS
+
+== p-data ==
+dp-client: network logging enabled (-v).
+dp-client: sent 90112 bytes in 188 DATA packets, 274.1 ms
+dp-client: close: PASS
+dp-client: network: attempted=191 dropped=1 delivered=190 delayed=0 avg-delay=0.00ms
+dp-server: received 90112 bytes
+dp-server: verify: PASS
+dp-server: close: PASS
+TIMEOUT lines: 1  DUP lines: 0
+
+== p-ack ==
+dp-client: network logging enabled (-v).
+dp-client: sent 90112 bytes in 188 DATA packets, 291.1 ms
+dp-client: close: PASS
+dp-client: network: attempted=191 dropped=0 delivered=191 delayed=0 avg-delay=0.00ms
+dp-server: received 90112 bytes
+dp-server: verify: PASS
+dp-server: close: PASS
+TIMEOUT lines: 1  DUP lines: 1
+
+== p-delay ==
+dp-client: network logging enabled (-v).
+dp-client: sent 90112 bytes in 188 DATA packets, 1922.5 ms
+dp-client: close: PASS
+dp-client: network: attempted=190 dropped=0 delivered=190 delayed=172 avg-delay=5.60ms
+dp-server: received 90112 bytes
+dp-server: verify: PASS
+dp-server: close: PASS
+TIMEOUT lines: 0  DUP lines: 0

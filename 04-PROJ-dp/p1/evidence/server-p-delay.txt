@@ -1,0 +1,387 @@
+dp-server: network logging enabled (-v).
+dp-server: listening on UDP 9000
+dp-server: NET: 1795146990.125889 IN  CONNECT     pkt=0 bytes=28
+dp-server: NET: 1795146990.125923 OUT CONN_ACK    pkt=0 bytes=28 delay=7ms
+dp-server: accepted cid=1687063760
+dp-server: NET: 1795146990.134443 IN  DATA        pkt=1 bytes=508
+dp-server: NET: 1795146990.134450 OUT ACK         pkt=1 bytes=28 delay=5ms
+dp-server: NET: 1795146990.139753 IN  DATA        pkt=2 bytes=508
+dp-server: NET: 1795146990.139779 OUT ACK         pkt=2 bytes=28 delay=5ms
+dp-server: NET: 1795146990.155447 IN  DATA        pkt=3 bytes=508
+dp-server: NET: 1795146990.155464 OUT ACK         pkt=3 bytes=28 delay=2ms
+dp-server: NET: 1795146990.158836 IN  DATA        pkt=4 bytes=508
+dp-server: NET: 1795146990.158844 OUT ACK         pkt=4 bytes=28 delay=3ms
+dp-server: NET: 1795146990.170401 IN  DATA        pkt=5 bytes=508
+dp-server: NET: 1795146990.170411 OUT ACK         pkt=5 bytes=28 delay=7ms
+dp-server: NET: 1795146990.188435 IN  DATA        pkt=6 bytes=508
+dp-server: NET: 1795146990.188466 OUT ACK         pkt=6 bytes=28 delay=4ms
+dp-server: NET: 1795146990.193084 IN  DATA        pkt=7 bytes=508
+dp-server: NET: 1795146990.193105 OUT ACK         pkt=7 bytes=28 delay=10ms
+dp-server: NET: 1795146990.205976 IN  DATA        pkt=8 bytes=508
+dp-server: NET: 1795146990.205986 OUT ACK         pkt=8 bytes=28 delay=9ms
+dp-server: NET: 1795146990.226584 IN  DATA        pkt=9 bytes=508
+dp-server: NET: 1795146990.226661 OUT ACK         pkt=9 bytes=28 delay=1ms
+dp-server: NET: 1795146990.229321 IN  DATA        pkt=10 bytes=508
+dp-server: NET: 1795146990.229332 OUT ACK         pkt=10 bytes=28 delay=7ms
+dp-server: NET: 1795146990.242289 IN  DATA        pkt=11 bytes=508
+dp-server: NET: 1795146990.242311 OUT ACK         pkt=11 bytes=28 delay=3ms
+dp-server: NET: 1795146990.246949 IN  DATA        pkt=12 bytes=508
+dp-server: NET: 1795146990.246960 OUT ACK         pkt=12 bytes=28 delay=2ms
+dp-server: NET: 1795146990.254455 IN  DATA        pkt=13 bytes=508
+dp-server: NET: 1795146990.254467 OUT ACK         pkt=13 bytes=28 delay=6ms
+dp-server: NET: 1795146990.268231 IN  DATA        pkt=14 bytes=508
+dp-server: NET: 1795146990.268252 OUT ACK         pkt=14 bytes=28 delay=3ms
+dp-server: NET: 1795146990.282149 IN  DATA        pkt=15 bytes=508
+dp-server: NET: 1795146990.282176 OUT ACK         pkt=15 bytes=28 delay=5ms
+dp-server: NET: 1795146990.296217 IN  DATA        pkt=16 bytes=508
+dp-server: NET: 1795146990.296270 OUT ACK         pkt=16 bytes=28 delay=6ms
+dp-server: NET: 1795146990.310838 IN  DATA        pkt=17 bytes=508
+dp-server: NET: 1795146990.310893 OUT ACK         pkt=17 bytes=28 delay=5ms
+dp-server: NET: 1795146990.323721 IN  DATA        pkt=18 bytes=508
+dp-server: NET: 1795146990.323747 OUT ACK         pkt=18 bytes=28 delay=2ms
+dp-server: NET: 1795146990.328611 IN  DATA        pkt=19 bytes=508
+dp-server: NET: 1795146990.328625 OUT ACK         pkt=19 bytes=28 delay=6ms
+dp-server: NET: 1795146990.342461 IN  DATA        pkt=20 bytes=508
+dp-server: NET: 1795146990.342482 OUT ACK         pkt=20 bytes=28 delay=10ms
+dp-server: NET: 1795146990.357480 IN  DATA        pkt=21 bytes=508
+dp-server: NET: 1795146990.357502 OUT ACK         pkt=21 bytes=28
+dp-server: NET: 1795146990.366116 IN  DATA        pkt=22 bytes=508
+dp-server: NET: 1795146990.366137 OUT ACK         pkt=22 bytes=28 delay=5ms
+dp-server: NET: 1795146990.381006 IN  DATA        pkt=23 bytes=508
+dp-server: NET: 1795146990.381068 OUT ACK         pkt=23 bytes=28 delay=1ms
+dp-server: NET: 1795146990.391974 IN  DATA        pkt=24 bytes=508
+dp-server: NET: 1795146990.392018 OUT ACK         pkt=24 bytes=28 delay=4ms
+dp-server: NET: 1795146990.406979 IN  DATA        pkt=25 bytes=508
+dp-server: NET: 1795146990.407009 OUT ACK         pkt=25 bytes=28 delay=6ms
+dp-server: NET: 1795146990.415126 IN  DATA        pkt=26 bytes=508
+dp-server: NET: 1795146990.415158 OUT ACK         pkt=26 bytes=28 delay=6ms
+dp-server: NET: 1795146990.429741 IN  DATA        pkt=27 bytes=508
+dp-server: NET: 1795146990.429794 OUT ACK         pkt=27 bytes=28 delay=7ms
+dp-server: NET: 1795146990.448469 IN  DATA        pkt=28 bytes=508
+dp-server: NET: 1795146990.448550 OUT ACK         pkt=28 bytes=28 delay=1ms
+dp-server: NET: 1795146990.454629 IN  DATA        pkt=29 bytes=508
+dp-server: NET: 1795146990.454688 OUT ACK         pkt=29 bytes=28 delay=2ms
+dp-server: NET: 1795146990.459465 IN  DATA        pkt=30 bytes=508
+dp-server: NET: 1795146990.459479 OUT ACK         pkt=30 bytes=28 delay=9ms
+dp-server: NET: 1795146990.469182 IN  DATA        pkt=31 bytes=508
+dp-server: NET: 1795146990.469191 OUT ACK         pkt=31 bytes=28
+dp-server: NET: 1795146990.472672 IN  DATA        pkt=32 bytes=508
+dp-server: NET: 1795146990.472686 OUT ACK         pkt=32 bytes=28 delay=6ms
+dp-server: NET: 1795146990.483501 IN  DATA        pkt=33 bytes=508
+dp-server: NET: 1795146990.483512 OUT ACK         pkt=33 bytes=28 delay=1ms
+dp-server: NET: 1795146990.485849 IN  DATA        pkt=34 bytes=508
+dp-server: NET: 1795146990.485856 OUT ACK         pkt=34 bytes=28 delay=10ms
+dp-server: NET: 1795146990.501861 IN  DATA        pkt=35 bytes=508
+dp-server: NET: 1795146990.501907 OUT ACK         pkt=35 bytes=28
+dp-server: NET: 1795146990.505305 IN  DATA        pkt=36 bytes=508
+dp-server: NET: 1795146990.505321 OUT ACK         pkt=36 bytes=28 delay=7ms
+dp-server: NET: 1795146990.517221 IN  DATA        pkt=37 bytes=508
+dp-server: NET: 1795146990.517242 OUT ACK         pkt=37 bytes=28
+dp-server: NET: 1795146990.528509 IN  DATA        pkt=38 bytes=508
+dp-server: NET: 1795146990.528609 OUT ACK         pkt=38 bytes=28 delay=10ms
+dp-server: NET: 1795146990.549660 IN  DATA        pkt=39 bytes=508
+dp-server: NET: 1795146990.549716 OUT ACK         pkt=39 bytes=28 delay=2ms
+dp-server: NET: 1795146990.559394 IN  DATA        pkt=40 bytes=508
+dp-server: NET: 1795146990.559415 OUT ACK         pkt=40 bytes=28 delay=1ms
+dp-server: NET: 1795146990.568233 IN  DATA        pkt=41 bytes=508
+dp-server: NET: 1795146990.568254 OUT ACK         pkt=41 bytes=28 delay=1ms
+dp-server: NET: 1795146990.569737 IN  DATA        pkt=42 bytes=508
+dp-server: NET: 1795146990.569752 OUT ACK         pkt=42 bytes=28 delay=2ms
+dp-server: NET: 1795146990.578492 IN  DATA        pkt=43 bytes=508
+dp-server: NET: 1795146990.578515 OUT ACK         pkt=43 bytes=28
+dp-server: NET: 1795146990.581957 IN  DATA        pkt=44 bytes=508
+dp-server: NET: 1795146990.581967 OUT ACK         pkt=44 bytes=28 delay=8ms
+dp-server: NET: 1795146990.592569 IN  DATA        pkt=45 bytes=508
+dp-server: NET: 1795146990.592578 OUT ACK         pkt=45 bytes=28 delay=2ms
+dp-server: NET: 1795146990.594923 IN  DATA        pkt=46 bytes=508
+dp-server: NET: 1795146990.594949 OUT ACK         pkt=46 bytes=28 delay=8ms
+dp-server: NET: 1795146990.604873 IN  DATA        pkt=47 bytes=508
+dp-server: NET: 1795146990.604894 OUT ACK         pkt=47 bytes=28 delay=6ms
+dp-server: NET: 1795146990.619750 IN  DATA        pkt=48 bytes=508
+dp-server: NET: 1795146990.619765 OUT ACK         pkt=48 bytes=28 delay=3ms
+dp-server: NET: 1795146990.632458 IN  DATA        pkt=49 bytes=508
+dp-server: NET: 1795146990.632481 OUT ACK         pkt=49 bytes=28 delay=7ms
+dp-server: NET: 1795146990.640116 IN  DATA        pkt=50 bytes=508
+dp-server: NET: 1795146990.640144 OUT ACK         pkt=50 bytes=28 delay=1ms
+dp-server: NET: 1795146990.648845 IN  DATA        pkt=51 bytes=508
+dp-server: NET: 1795146990.648857 OUT ACK         pkt=51 bytes=28 delay=10ms
+dp-server: NET: 1795146990.667906 IN  DATA        pkt=52 bytes=508
+dp-server: NET: 1795146990.667947 OUT ACK         pkt=52 bytes=28 delay=7ms
+dp-server: NET: 1795146990.677470 IN  DATA        pkt=53 bytes=508
+dp-server: NET: 1795146990.677482 OUT ACK         pkt=53 bytes=28 delay=5ms
+dp-server: NET: 1795146990.693442 IN  DATA        pkt=54 bytes=508
+dp-server: NET: 1795146990.693466 OUT ACK         pkt=54 bytes=28 delay=9ms
+dp-server: NET: 1795146990.708366 IN  DATA        pkt=55 bytes=508
+dp-server: NET: 1795146990.708378 OUT ACK         pkt=55 bytes=28 delay=5ms
+dp-server: NET: 1795146990.720269 IN  DATA        pkt=56 bytes=508
+dp-server: NET: 1795146990.720298 OUT ACK         pkt=56 bytes=28 delay=1ms
+dp-server: NET: 1795146990.732089 IN  DATA        pkt=57 bytes=508
+dp-server: NET: 1795146990.732123 OUT ACK         pkt=57 bytes=28 delay=2ms
+dp-server: NET: 1795146990.736529 IN  DATA        pkt=58 bytes=508
+dp-server: NET: 1795146990.736539 OUT ACK         pkt=58 bytes=28 delay=1ms
+dp-server: NET: 1795146990.739895 IN  DATA        pkt=59 bytes=508
+dp-server: NET: 1795146990.739904 OUT ACK         pkt=59 bytes=28 delay=2ms
+dp-server: NET: 1795146990.745393 IN  DATA        pkt=60 bytes=508
+dp-server: NET: 1795146990.745466 OUT ACK         pkt=60 bytes=28 delay=3ms
+dp-server: NET: 1795146990.756202 IN  DATA        pkt=61 bytes=508
+dp-server: NET: 1795146990.756222 OUT ACK         pkt=61 bytes=28
+dp-server: NET: 1795146990.761615 IN  DATA        pkt=62 bytes=508
+dp-server: NET: 1795146990.761625 OUT ACK         pkt=62 bytes=28 delay=5ms
+dp-server: NET: 1795146990.771347 IN  DATA        pkt=63 bytes=508
+dp-server: NET: 1795146990.771360 OUT ACK         pkt=63 bytes=28
+dp-server: NET: 1795146990.771508 IN  DATA        pkt=64 bytes=508
+dp-server: NET: 1795146990.771526 OUT ACK         pkt=64 bytes=28 delay=1ms
+dp-server: NET: 1795146990.783261 IN  DATA        pkt=65 bytes=508
+dp-server: NET: 1795146990.783282 OUT ACK         pkt=65 bytes=28
+dp-server: NET: 1795146990.784711 IN  DATA        pkt=66 bytes=508
+dp-server: NET: 1795146990.784717 OUT ACK         pkt=66 bytes=28
+dp-server: NET: 1795146990.793276 IN  DATA        pkt=67 bytes=508
+dp-server: NET: 1795146990.793302 OUT ACK         pkt=67 bytes=28 delay=7ms
+dp-server: NET: 1795146990.804153 IN  DATA        pkt=68 bytes=508
+dp-server: NET: 1795146990.804174 OUT ACK         pkt=68 bytes=28 delay=8ms
+dp-server: NET: 1795146990.820299 IN  DATA        pkt=69 bytes=508
+dp-server: NET: 1795146990.820329 OUT ACK         pkt=69 bytes=28 delay=9ms
+dp-server: NET: 1795146990.840443 IN  DATA        pkt=70 bytes=508
+dp-server: NET: 1795146990.840465 OUT ACK         pkt=70 bytes=28 delay=7ms
+dp-server: NET: 1795146990.852432 IN  DATA        pkt=71 bytes=508
+dp-server: NET: 1795146990.852453 OUT ACK         pkt=71 bytes=28 delay=2ms
+dp-server: NET: 1795146990.865334 IN  DATA        pkt=72 bytes=508
+dp-server: NET: 1795146990.865373 OUT ACK         pkt=72 bytes=28 delay=7ms
+dp-server: NET: 1795146990.872838 IN  DATA        pkt=73 bytes=508
+dp-server: NET: 1795146990.872850 OUT ACK         pkt=73 bytes=28 delay=7ms
+dp-server: NET: 1795146990.889683 IN  DATA        pkt=74 bytes=508
+dp-server: NET: 1795146990.889722 OUT ACK         pkt=74 bytes=28 delay=3ms
+dp-server: NET: 1795146990.896399 IN  DATA        pkt=75 bytes=508
+dp-server: NET: 1795146990.896431 OUT ACK         pkt=75 bytes=28 delay=2ms
+dp-server: NET: 1795146990.904102 IN  DATA        pkt=76 bytes=508
+dp-server: NET: 1795146990.904113 OUT ACK         pkt=76 bytes=28 delay=2ms
+dp-server: NET: 1795146990.909796 IN  DATA        pkt=77 bytes=508
+dp-server: NET: 1795146990.909852 OUT ACK         pkt=77 bytes=28 delay=3ms
+dp-server: NET: 1795146990.914298 IN  DATA        pkt=78 bytes=508
+dp-server: NET: 1795146990.914307 OUT ACK         pkt=78 bytes=28 delay=5ms
+dp-server: NET: 1795146990.928147 IN  DATA        pkt=79 bytes=508
+dp-server: NET: 1795146990.928157 OUT ACK         pkt=79 bytes=28 delay=3ms
+dp-server: NET: 1795146990.935890 IN  DATA        pkt=80 bytes=508
+dp-server: NET: 1795146990.935899 OUT ACK         pkt=80 bytes=28 delay=6ms
+dp-server: NET: 1795146990.948703 IN  DATA        pkt=81 bytes=508
+dp-server: NET: 1795146990.948712 OUT ACK         pkt=81 bytes=28 delay=4ms
+dp-server: NET: 1795146990.953318 IN  DATA        pkt=82 bytes=508
+dp-server: NET: 1795146990.953340 OUT ACK         pkt=82 bytes=28 delay=1ms
+dp-server: NET: 1795146990.959003 IN  DATA        pkt=83 bytes=508
+dp-server: NET: 1795146990.959026 OUT ACK         pkt=83 bytes=28 delay=10ms
+dp-server: NET: 1795146990.970939 IN  DATA        pkt=84 bytes=508
+dp-server: NET: 1795146990.970960 OUT ACK         pkt=84 bytes=28 delay=2ms
+dp-server: NET: 1795146990.975589 IN  DATA        pkt=85 bytes=508
+dp-server: NET: 1795146990.975609 OUT ACK         pkt=85 bytes=28 delay=2ms
+dp-server: NET: 1795146990.987348 IN  DATA        pkt=86 bytes=508
+dp-server: NET: 1795146990.987376 OUT ACK         pkt=86 bytes=28 delay=10ms
+dp-server: NET: 1795146991.003471 IN  DATA        pkt=87 bytes=508
+dp-server: NET: 1795146991.003496 OUT ACK         pkt=87 bytes=28 delay=1ms
+dp-server: NET: 1795146991.015328 IN  DATA        pkt=88 bytes=508
+dp-server: NET: 1795146991.015350 OUT ACK         pkt=88 bytes=28 delay=5ms
+dp-server: NET: 1795146991.028256 IN  DATA        pkt=89 bytes=508
+dp-server: NET: 1795146991.028310 OUT ACK         pkt=89 bytes=28 delay=2ms
+dp-server: NET: 1795146991.033904 IN  DATA        pkt=90 bytes=508
+dp-server: NET: 1795146991.033914 OUT ACK         pkt=90 bytes=28 delay=4ms
+dp-server: NET: 1795146991.045742 IN  DATA        pkt=91 bytes=508
+dp-server: NET: 1795146991.045763 OUT ACK         pkt=91 bytes=28
+dp-server: NET: 1795146991.048249 IN  DATA        pkt=92 bytes=508
+dp-server: NET: 1795146991.048264 OUT ACK         pkt=92 bytes=28 delay=3ms
+dp-server: NET: 1795146991.054934 IN  DATA        pkt=93 bytes=508
+dp-server: NET: 1795146991.054944 OUT ACK         pkt=93 bytes=28 delay=10ms
+dp-server: NET: 1795146991.066990 IN  DATA        pkt=94 bytes=508
+dp-server: NET: 1795146991.067041 OUT ACK         pkt=94 bytes=28 delay=2ms
+dp-server: NET: 1795146991.069453 IN  DATA        pkt=95 bytes=508
+dp-server: NET: 1795146991.069463 OUT ACK         pkt=95 bytes=28 delay=1ms
+dp-server: NET: 1795146991.076084 IN  DATA        pkt=96 bytes=508
+dp-server: NET: 1795146991.076106 OUT ACK         pkt=96 bytes=28 delay=4ms
+dp-server: NET: 1795146991.091643 IN  DATA        pkt=97 bytes=508
+dp-server: NET: 1795146991.091676 OUT ACK         pkt=97 bytes=28 delay=1ms
+dp-server: NET: 1795146991.102387 IN  DATA        pkt=98 bytes=508
+dp-server: NET: 1795146991.102411 OUT ACK         pkt=98 bytes=28 delay=6ms
+dp-server: NET: 1795146991.113235 IN  DATA        pkt=99 bytes=508
+dp-server: NET: 1795146991.113257 OUT ACK         pkt=99 bytes=28
+dp-server: NET: 1795146991.113489 IN  DATA        pkt=100 bytes=508
+dp-server: NET: 1795146991.113504 OUT ACK         pkt=100 bytes=28 delay=9ms
+dp-server: NET: 1795146991.133660 IN  DATA        pkt=101 bytes=508
+dp-server: NET: 1795146991.133684 OUT ACK         pkt=101 bytes=28 delay=1ms
+dp-server: NET: 1795146991.135165 IN  DATA        pkt=102 bytes=508
+dp-server: NET: 1795146991.135181 OUT ACK         pkt=102 bytes=28 delay=1ms
+dp-server: NET: 1795146991.137662 IN  DATA        pkt=103 bytes=508
+dp-server: NET: 1795146991.137704 OUT ACK         pkt=103 bytes=28 delay=3ms
+dp-server: NET: 1795146991.144498 IN  DATA        pkt=104 bytes=508
+dp-server: NET: 1795146991.144519 OUT ACK         pkt=104 bytes=28 delay=9ms
+dp-server: NET: 1795146991.159507 IN  DATA        pkt=105 bytes=508
+dp-server: NET: 1795146991.159537 OUT ACK         pkt=105 bytes=28
+dp-server: NET: 1795146991.170141 IN  DATA        pkt=106 bytes=508
+dp-server: NET: 1795146991.170151 OUT ACK         pkt=106 bytes=28 delay=6ms
+dp-server: NET: 1795146991.178911 IN  DATA        pkt=107 bytes=508
+dp-server: NET: 1795146991.178929 OUT ACK         pkt=107 bytes=28 delay=5ms
+dp-server: NET: 1795146991.192754 IN  DATA        pkt=108 bytes=508
+dp-server: NET: 1795146991.192763 OUT ACK         pkt=108 bytes=28 delay=2ms
+dp-server: NET: 1795146991.195098 IN  DATA        pkt=109 bytes=508
+dp-server: NET: 1795146991.195115 OUT ACK         pkt=109 bytes=28 delay=7ms
+dp-server: NET: 1795146991.207027 IN  DATA        pkt=110 bytes=508
+dp-server: NET: 1795146991.207048 OUT ACK         pkt=110 bytes=28 delay=3ms
+dp-server: NET: 1795146991.213856 IN  DATA        pkt=111 bytes=508
+dp-server: NET: 1795146991.213896 OUT ACK         pkt=111 bytes=28 delay=10ms
+dp-server: NET: 1795146991.228842 IN  DATA        pkt=112 bytes=508
+dp-server: NET: 1795146991.228864 OUT ACK         pkt=112 bytes=28 delay=2ms
+dp-server: NET: 1795146991.239560 IN  DATA        pkt=113 bytes=508
+dp-server: NET: 1795146991.239576 OUT ACK         pkt=113 bytes=28
+dp-server: NET: 1795146991.241848 IN  DATA        pkt=114 bytes=508
+dp-server: NET: 1795146991.241858 OUT ACK         pkt=114 bytes=28 delay=9ms
+dp-server: NET: 1795146991.260891 IN  DATA        pkt=115 bytes=508
+dp-server: NET: 1795146991.260912 OUT ACK         pkt=115 bytes=28 delay=2ms
+dp-server: NET: 1795146991.267688 IN  DATA        pkt=116 bytes=508
+dp-server: NET: 1795146991.267698 OUT ACK         pkt=116 bytes=28 delay=8ms
+dp-server: NET: 1795146991.282633 IN  DATA        pkt=117 bytes=508
+dp-server: NET: 1795146991.282656 OUT ACK         pkt=117 bytes=28 delay=2ms
+dp-server: NET: 1795146991.291420 IN  DATA        pkt=118 bytes=508
+dp-server: NET: 1795146991.291442 OUT ACK         pkt=118 bytes=28 delay=1ms
+dp-server: NET: 1795146991.293997 IN  DATA        pkt=119 bytes=508
+dp-server: NET: 1795146991.294003 OUT ACK         pkt=119 bytes=28 delay=2ms
+dp-server: NET: 1795146991.297558 IN  DATA        pkt=120 bytes=508
+dp-server: NET: 1795146991.297583 OUT ACK         pkt=120 bytes=28 delay=6ms
+dp-server: NET: 1795146991.309362 IN  DATA        pkt=121 bytes=508
+dp-server: NET: 1795146991.309371 OUT ACK         pkt=121 bytes=28 delay=9ms
+dp-server: NET: 1795146991.328861 IN  DATA        pkt=122 bytes=508
+dp-server: NET: 1795146991.328901 OUT ACK         pkt=122 bytes=28 delay=2ms
+dp-server: NET: 1795146991.339824 IN  DATA        pkt=123 bytes=508
+dp-server: NET: 1795146991.339846 OUT ACK         pkt=123 bytes=28 delay=1ms
+dp-server: NET: 1795146991.351683 IN  DATA        pkt=124 bytes=508
+dp-server: NET: 1795146991.351718 OUT ACK         pkt=124 bytes=28 delay=4ms
+dp-server: NET: 1795146991.357344 IN  DATA        pkt=125 bytes=508
+dp-server: NET: 1795146991.357354 OUT ACK         pkt=125 bytes=28 delay=3ms
+dp-server: NET: 1795146991.367078 IN  DATA        pkt=126 bytes=508
+dp-server: NET: 1795146991.367105 OUT ACK         pkt=126 bytes=28 delay=2ms
+dp-server: NET: 1795146991.379137 IN  DATA        pkt=127 bytes=508
+dp-server: NET: 1795146991.379203 OUT ACK         pkt=127 bytes=28 delay=2ms
+dp-server: NET: 1795146991.383968 IN  DATA        pkt=128 bytes=508
+dp-server: NET: 1795146991.384009 OUT ACK         pkt=128 bytes=28 delay=9ms
+dp-server: NET: 1795146991.393559 IN  DATA        pkt=129 bytes=508
+dp-server: NET: 1795146991.393569 OUT ACK         pkt=129 bytes=28
+dp-server: NET: 1795146991.399037 IN  DATA        pkt=130 bytes=508
+dp-server: NET: 1795146991.399063 OUT ACK         pkt=130 bytes=28 delay=10ms
+dp-server: NET: 1795146991.414018 IN  DATA        pkt=131 bytes=508
+dp-server: NET: 1795146991.414039 OUT ACK         pkt=131 bytes=28 delay=3ms
+dp-server: NET: 1795146991.420786 IN  DATA        pkt=132 bytes=508
+dp-server: NET: 1795146991.420813 OUT ACK         pkt=132 bytes=28 delay=1ms
+dp-server: NET: 1795146991.423355 IN  DATA        pkt=133 bytes=508
+dp-server: NET: 1795146991.423365 OUT ACK         pkt=133 bytes=28 delay=1ms
+dp-server: NET: 1795146991.430585 IN  DATA        pkt=134 bytes=508
+dp-server: NET: 1795146991.430636 OUT ACK         pkt=134 bytes=28 delay=8ms
+dp-server: NET: 1795146991.447759 IN  DATA        pkt=135 bytes=508
+dp-server: NET: 1795146991.447785 OUT ACK         pkt=135 bytes=28
+dp-server: NET: 1795146991.455399 IN  DATA        pkt=136 bytes=508
+dp-server: NET: 1795146991.455422 OUT ACK         pkt=136 bytes=28 delay=4ms
+dp-server: NET: 1795146991.464105 IN  DATA        pkt=137 bytes=508
+dp-server: NET: 1795146991.464182 OUT ACK         pkt=137 bytes=28 delay=5ms
+dp-server: NET: 1795146991.477172 IN  DATA        pkt=138 bytes=508
+dp-server: NET: 1795146991.477200 OUT ACK         pkt=138 bytes=28 delay=8ms
+dp-server: NET: 1795146991.491053 IN  DATA        pkt=139 bytes=508
+dp-server: NET: 1795146991.491075 OUT ACK         pkt=139 bytes=28 delay=5ms
+dp-server: NET: 1795146991.504036 IN  DATA        pkt=140 bytes=508
+dp-server: NET: 1795146991.504057 OUT ACK         pkt=140 bytes=28
+dp-server: NET: 1795146991.512713 IN  DATA        pkt=141 bytes=508
+dp-server: NET: 1795146991.512734 OUT ACK         pkt=141 bytes=28 delay=6ms
+dp-server: NET: 1795146991.528159 IN  DATA        pkt=142 bytes=508
+dp-server: NET: 1795146991.528255 OUT ACK         pkt=142 bytes=28 delay=7ms
+dp-server: NET: 1795146991.538072 IN  DATA        pkt=143 bytes=508
+dp-server: NET: 1795146991.538091 OUT ACK         pkt=143 bytes=28 delay=3ms
+dp-server: NET: 1795146991.551994 IN  DATA        pkt=144 bytes=508
+dp-server: NET: 1795146991.552019 OUT ACK         pkt=144 bytes=28 delay=7ms
+dp-server: NET: 1795146991.559631 IN  DATA        pkt=145 bytes=508
+dp-server: NET: 1795146991.559654 OUT ACK         pkt=145 bytes=28 delay=2ms
+dp-server: NET: 1795146991.569522 IN  DATA        pkt=146 bytes=508
+dp-server: NET: 1795146991.569569 OUT ACK         pkt=146 bytes=28 delay=1ms
+dp-server: NET: 1795146991.580735 IN  DATA        pkt=147 bytes=508
+dp-server: NET: 1795146991.580787 OUT ACK         pkt=147 bytes=28 delay=9ms
+dp-server: NET: 1795146991.592447 IN  DATA        pkt=148 bytes=508
+dp-server: NET: 1795146991.592462 OUT ACK         pkt=148 bytes=28 delay=8ms
+dp-server: NET: 1795146991.606154 IN  DATA        pkt=149 bytes=508
+dp-server: NET: 1795146991.606166 OUT ACK         pkt=149 bytes=28
+dp-server: NET: 1795146991.615672 IN  DATA        pkt=150 bytes=508
+dp-server: NET: 1795146991.615684 OUT ACK         pkt=150 bytes=28
+dp-server: NET: 1795146991.625845 IN  DATA        pkt=151 bytes=508
+dp-server: NET: 1795146991.625900 OUT ACK         pkt=151 bytes=28 delay=7ms
+dp-server: NET: 1795146991.635556 IN  DATA        pkt=152 bytes=508
+dp-server: NET: 1795146991.635565 OUT ACK         pkt=152 bytes=28 delay=5ms
+dp-server: NET: 1795146991.648584 IN  DATA        pkt=153 bytes=508
+dp-server: NET: 1795146991.648606 OUT ACK         pkt=153 bytes=28 delay=7ms
+dp-server: NET: 1795146991.656545 IN  DATA        pkt=154 bytes=508
+dp-server: NET: 1795146991.656598 OUT ACK         pkt=154 bytes=28 delay=4ms
+dp-server: NET: 1795146991.663327 IN  DATA        pkt=155 bytes=508
+dp-server: NET: 1795146991.663348 OUT ACK         pkt=155 bytes=28 delay=10ms
+dp-server: NET: 1795146991.679487 IN  DATA        pkt=156 bytes=508
+dp-server: NET: 1795146991.679505 OUT ACK         pkt=156 bytes=28 delay=6ms
+dp-server: NET: 1795146991.693366 IN  DATA        pkt=157 bytes=508
+dp-server: NET: 1795146991.693377 OUT ACK         pkt=157 bytes=28 delay=2ms
+dp-server: NET: 1795146991.699064 IN  DATA        pkt=158 bytes=508
+dp-server: NET: 1795146991.699085 OUT ACK         pkt=158 bytes=28
+dp-server: NET: 1795146991.707582 IN  DATA        pkt=159 bytes=508
+dp-server: NET: 1795146991.707603 OUT ACK         pkt=159 bytes=28 delay=7ms
+dp-server: NET: 1795146991.722308 IN  DATA        pkt=160 bytes=508
+dp-server: NET: 1795146991.722325 OUT ACK         pkt=160 bytes=28 delay=6ms
+dp-server: NET: 1795146991.730937 IN  DATA        pkt=161 bytes=508
+dp-server: NET: 1795146991.730947 OUT ACK         pkt=161 bytes=28 delay=9ms
+dp-server: NET: 1795146991.742801 IN  DATA        pkt=162 bytes=508
+dp-server: NET: 1795146991.742811 OUT ACK         pkt=162 bytes=28
+dp-server: NET: 1795146991.751290 IN  DATA        pkt=163 bytes=508
+dp-server: NET: 1795146991.751324 OUT ACK         pkt=163 bytes=28 delay=5ms
+dp-server: NET: 1795146991.761687 IN  DATA        pkt=164 bytes=508
+dp-server: NET: 1795146991.761697 OUT ACK         pkt=164 bytes=28 delay=4ms
+dp-server: NET: 1795146991.772987 IN  DATA        pkt=165 bytes=508
+dp-server: NET: 1795146991.772997 OUT ACK         pkt=165 bytes=28 delay=10ms
+dp-server: NET: 1795146991.787429 IN  DATA        pkt=166 bytes=508
+dp-server: NET: 1795146991.787455 OUT ACK         pkt=166 bytes=28 delay=2ms
+dp-server: NET: 1795146991.795906 IN  DATA        pkt=167 bytes=508
+dp-server: NET: 1795146991.795926 OUT ACK         pkt=167 bytes=28 delay=6ms
+dp-server: NET: 1795146991.805505 IN  DATA        pkt=168 bytes=508
+dp-server: NET: 1795146991.805528 OUT ACK         pkt=168 bytes=28 delay=4ms
+dp-server: NET: 1795146991.809954 IN  DATA        pkt=169 bytes=508
+dp-server: NET: 1795146991.809974 OUT ACK         pkt=169 bytes=28 delay=7ms
+dp-server: NET: 1795146991.827650 IN  DATA        pkt=170 bytes=508
+dp-server: NET: 1795146991.827667 OUT ACK         pkt=170 bytes=28
+dp-server: NET: 1795146991.834031 IN  DATA        pkt=171 bytes=508
+dp-server: NET: 1795146991.834074 OUT ACK         pkt=171 bytes=28 delay=8ms
+dp-server: NET: 1795146991.852393 IN  DATA        pkt=172 bytes=508
+dp-server: NET: 1795146991.852416 OUT ACK         pkt=172 bytes=28 delay=9ms
+dp-server: NET: 1795146991.864001 IN  DATA        pkt=173 bytes=508
+dp-server: NET: 1795146991.864022 OUT ACK         pkt=173 bytes=28 delay=6ms
+dp-server: NET: 1795146991.880691 IN  DATA        pkt=174 bytes=508
+dp-server: NET: 1795146991.880744 OUT ACK         pkt=174 bytes=28 delay=3ms
+dp-server: NET: 1795146991.884246 IN  DATA        pkt=175 bytes=508
+dp-server: NET: 1795146991.884264 OUT ACK         pkt=175 bytes=28 delay=4ms
+dp-server: NET: 1795146991.895404 IN  DATA        pkt=176 bytes=508
+dp-server: NET: 1795146991.895451 OUT ACK         pkt=176 bytes=28 delay=8ms
+dp-server: NET: 1795146991.909290 IN  DATA        pkt=177 bytes=508
+dp-server: NET: 1795146991.909343 OUT ACK         pkt=177 bytes=28 delay=2ms
+dp-server: NET: 1795146991.920785 IN  DATA        pkt=178 bytes=508
+dp-server: NET: 1795146991.920795 OUT ACK         pkt=178 bytes=28 delay=8ms
+dp-server: NET: 1795146991.938986 IN  DATA        pkt=179 bytes=508
+dp-server: NET: 1795146991.939040 OUT ACK         pkt=179 bytes=28 delay=3ms
+dp-server: NET: 1795146991.947562 IN  DATA        pkt=180 bytes=508
+dp-server: NET: 1795146991.947609 OUT ACK         pkt=180 bytes=28 delay=9ms
+dp-server: NET: 1795146991.960934 IN  DATA        pkt=181 bytes=508
+dp-server: NET: 1795146991.960948 OUT ACK         pkt=181 bytes=28 delay=2ms
+dp-server: NET: 1795146991.971460 IN  DATA        pkt=182 bytes=508
+dp-server: NET: 1795146991.971498 OUT ACK         pkt=182 bytes=28 delay=5ms
+dp-server: NET: 1795146991.987026 IN  DATA        pkt=183 bytes=508
+dp-server: NET: 1795146991.987046 OUT ACK         pkt=183 bytes=28 delay=7ms
+dp-server: NET: 1795146992.000745 IN  DATA        pkt=184 bytes=508
+dp-server: NET: 1795146992.000784 OUT ACK         pkt=184 bytes=28 delay=7ms
+dp-server: NET: 1795146992.010125 IN  DATA        pkt=185 bytes=508
+dp-server: NET: 1795146992.010133 OUT ACK         pkt=185 bytes=28 delay=4ms
+dp-server: NET: 1795146992.023583 IN  DATA        pkt=186 bytes=508
+dp-server: NET: 1795146992.023615 OUT ACK         pkt=186 bytes=28 delay=9ms
+dp-server: NET: 1795146992.038154 IN  DATA        pkt=187 bytes=508
+dp-server: NET: 1795146992.038175 OUT ACK         pkt=187 bytes=28
+dp-server: NET: 1795146992.048406 IN  DATA        pkt=188 bytes=380
+dp-server: NET: 1795146992.048517 OUT ACK         pkt=188 bytes=28 delay=7ms
+dp-server: received 90112 bytes
+dp-server: verify: PASS
+dp-server: NET: 1795146992.062063 IN  CLOSE       pkt=189 bytes=28
+dp-server: NET: 1795146992.062091 OUT CLOSE_ACK   pkt=189 bytes=28 delay=3ms
+dp-server: close: PASS
+dp-server: network: attempted=190 dropped=0 delivered=190 delayed=168 avg-delay=4.92ms
