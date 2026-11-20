@@ -58,7 +58,10 @@ b. In one run the DATA was lost; in the other the DATA arrived and the ACK was l
 
 c. Give one more cause of a timeout that involves no loss at all, and point to a TIMEOUT in `evidence/merged-slowack.txt` that shows it. Explain why the client's response is the same in all three cases.
 
-*Answer:*
+*Answer:* 
+(a) 
+(b)
+(c)
 
 ---
 
