@@ -1,11 +1,15 @@
 # dp Project, Part 1: Interpretation Questions
 
-**Name:**
-**Drexel ID:**
+**Name:** Eric Makosch
+**Drexel ID:** erm327
 **Parameters** (paste the output of `./params.sh <your-id>`):
 
-```text
-
+```
+DREXEL_ID=erm327
+DATA_DROP=8
+ACK_DROP=35
+SIZE_KB=88
+DELAY=10
 ```
 
 ## Ground rules
@@ -34,7 +38,11 @@ grep -v NET evidence/client-p-delay.txt            # status lines only
 3. From the client's point of view (only what the client can observe), will these two runs look different? Why?
 4. Your `p-delay` run sends `SIZE_KB` KB with a random delay of 0 to `DELAY` ms on every packet in each direction. Estimate how long the transfer will take. Show your arithmetic.
 
-*Your prediction:*
+*Your prediction:* 
+(1) My prediction is that once DATA packet 8 drops, the client will wait about 250 ms to resend it, which will trigger a DUP log for it being sent twice. The server will still ACK, and the client mvoes to packet 9. 
+(2) My prediction is that an ACK 35 drop and the client will timeout and resend DATA packet 35 which would also log a DUP since the server only sends ACK 35 after receiving DATA packet 35. I think that it will try to ACK it again, but will not re-copy the data, and then the client sends packet 36. 
+(3) My prediction is that both runs will look alike on the client-side. I think the client may retry sooner in the DATA drop since it happens earlier in the exchange. 
+(4) My prediction is 2.18 seconds considering that 88 KiB transfer takes 188 DATA packets with an average of 10 ms delay for each DATA/ACK trip. This equates to a prediction of 1.88 total seconds, plus another 0.3 seconds considering a delay for processing and scheduling. 
 
 ---
 
