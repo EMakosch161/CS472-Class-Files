@@ -532,60 +532,78 @@ static int next_chunk(dp_connection_t *conn, dp_chunk_t *c) {
 
 /* Send a chunk in a DATA packet with a NEW packet number and track it. */
 static int transmit_chunk(dp_connection_t *conn, const dp_chunk_t *c) {
-    /* TODO 1: Send one chunk in a DATA packet and track it in the window.
-     *
-     *   - If c->transmissions > conn->max_retries, give up: return -2.
-     *   - Find a free slot in conn->inflight[] (in_use == 0).
-     *   - Build a DP_DATA packet: magic, type, connection ID, a NEW packet
-     *     number from conn->next_packet_number++, the chunk's stream ID and
-     *     offset as stream_offset, payload_length = c->length, DP_FLAG_FIN if
-     *     c->fin. Copy the payload from conn->send[c->stream_id].data + offset.
-     *     A retransmission gets a new packet number too; only the stream ID
-     *     and offset stay the same.
-     *   - Fill the slot: in_use, packet_number, chunk (with transmissions
-     *     incremented), deadline_ms = deadline_after(conn->timeout_ms).
-     *     Increment conn->inflight_count.
-     *   - If this chunk was sent before (c->transmissions > 0), increment the
-     *     retransmits statistic: state_for(conn)->stats.retransmits++.
-     *   - Send it with net_simulate(). Return 0, or -1 on socket error.
-     */
-    (void)c;
-    fprintf(stderr, "%s: transmit_chunk: NOT IMPLEMENTED\n",
-            conn && conn->role ? conn->role : "dp-proto");
-    return DP_ERR_NOT_IMPLEMENTED;
+    if (c->transmissions > conn->max_retries) return -2;
+
+    dp_inflight_t *slot = NULL;
+    for (int i = 0; i < DP_MAX_WINDOW; ++i) {
+        if (!conn->inflight[i].in_use) {
+            slot = &conn->inflight[i];
+            break;
+        }
+    }
+    if (!slot) return -1;  //no free slot
+
+    dp_packet_t pkt= {0};
+    pkt.magic= DP_MAGIC;
+    pkt.type= DP_DATA;
+    pkt.connection_id= conn->connection_id;
+    pkt.packet_number= conn->next_packet_number++;
+    pkt.stream_id= c->stream_id;
+    pkt.stream_offset= c->offset;
+    pkt.payload_length= c->length;
+    if (c->fin) pkt.flags |= DP_FLAG_FIN;
+
+    if (c->length > 0){
+        memcpy(pkt.payload, conn->send[c->stream_id].data + c->offset, c->length);
+    }
+
+    long long dl= deadline_after(conn->timeout_ms);
+    if (net_simulate(conn, &pkt, DP_HEADER_SIZE + c->length) < 0) return -1;
+
+    slot->in_use= 1;
+    slot->packet_number= pkt.packet_number;
+    slot->chunk= *c;
+    slot->chunk.transmissions++;
+    slot->deadline_ms= dl;
+    conn->inflight_count++;
+
+    if (c->transmissions > 0) state_for(conn)->stats.retransmits++;
+    return 0;
 }
 
 static void handle_ack(dp_connection_t *conn, const dp_packet_t *ack) {
-    /* TODO 2: Process one ACK.
-     *
-     * Find the in-flight slot whose packet_number equals ack->packet_number,
-     * mark it free, and decrement conn->inflight_count.
-     *
-     * If no slot matches, the ACK is for a packet number you already gave up
-     * on (timed out and retransmitted under a new number). Ignore it. Think
-     * about why this can never be confused with the ACK for the new copy.
-     */
-    (void)conn;
-    (void)ack;
+    for (int i=0; i<DP_MAX_WINDOW; ++i){
+        dp_inflight_t *slot = &conn->inflight[i];
+        if (slot->in_use && slot->packet_number == ack->packet_number) {
+            slot->in_use = 0;
+            conn->inflight_count--;
+            break;
+        }
+    }
 }
 
 /* Any in-flight packet past its deadline is declared lost: forget its packet
  * number and queue its chunk for retransmission under a new number. */
 static void check_timeouts(dp_connection_t *conn) {
-    /* TODO 3: Detect lost packets.
-     *
-     * For every in-flight slot whose deadline_ms has passed (compare with
-     * monotonic_ms()):
-     *   - log it: build a dp_packet_t with type DP_DATA, the slot's packet
-     *     number, stream ID, offset (and FIN flag), then call
-     *     log_net_event(conn, "TIMEOUT", &shown, "retransmit with new pkt");
-     *   - append the slot's chunk to conn->retransmit[] (retransmit_count++);
-     *   - free the slot and decrement conn->inflight_count.
-     *
-     * Only the lost packet is retransmitted (selective retransmission), not
-     * everything after it.
-     */
-    (void)conn;
+    long long now = monotonic_ms();
+
+    for (int i=0; i<DP_MAX_WINDOW; ++i){
+        dp_inflight_t *slot = &conn->inflight[i];
+        if (slot->in_use && slot->deadline_ms <= now){
+            dp_packet_t pkt= {0};
+            pkt.type= DP_DATA;
+            pkt.packet_number= slot->packet_number;
+            pkt.stream_id= slot->chunk.stream_id;
+            pkt.stream_offset= slot->chunk.offset;
+            if (slot->chunk.fin) pkt.flags |= DP_FLAG_FIN;
+
+            log_net_event(conn, "TIMEOUT", &pkt, "retransmit with new pkt");
+            conn->retransmit[conn->retransmit_count] = slot->chunk;
+            conn->retransmit_count++;
+            slot->in_use = 0;
+            conn->inflight_count--;
+        }
+    }
 }
 
 static long long earliest_deadline(const dp_connection_t *conn) {
@@ -597,32 +615,29 @@ static long long earliest_deadline(const dp_connection_t *conn) {
 }
 
 int dp_flush(dp_connection_t *conn) {
-    /* TODO 4: The sliding-window send loop.
-     *
-     * Repeat:
-     *   1. Fill the window: while conn->inflight_count < conn->window, get
-     *      the next chunk with next_chunk() (retransmissions first, then new
-     *      data round-robin across streams) and send it with
-     *      transmit_chunk(). Stop filling when next_chunk() returns 0.
-     *      Return any negative value from transmit_chunk().
-     *   2. If nothing is in flight, every byte has been acknowledged:
-     *      return 0.
-     *   3. Wait for a packet until earliest_deadline(conn) with recv_until().
-     *      Return -1 on error. If an ACK for this connection arrived, pass it
-     *      to handle_ack().
-     *   4. Call check_timeouts() whether or not a packet arrived.
-     *
-     * Compare with Part 1's stop-and-wait send_data_packet(): the structure
-     * is similar, but now up to conn->window packets are outstanding.
-     */
-    (void)next_chunk;
-    (void)earliest_deadline;
-    (void)transmit_chunk;
-    (void)handle_ack;
-    (void)check_timeouts;
-    fprintf(stderr, "%s: dp_flush: NOT IMPLEMENTED\n",
-            conn && conn->role ? conn->role : "dp-proto");
-    return DP_ERR_NOT_IMPLEMENTED;
+    if (!conn || conn->fd < 0) return -1;
+
+    while (1){
+        while (conn->inflight_count < conn->window){
+            dp_chunk_t chunk;
+            if (!next_chunk(conn, &chunk)) break;
+
+            int rc = transmit_chunk(conn, &chunk);
+            if (rc < 0) return rc;
+        }
+
+        if (conn->inflight_count == 0) return 0;
+
+        dp_packet_t pkt= {0};
+        int rc = recv_until(conn, &pkt, earliest_deadline(conn));
+        if (rc < 0) return -1;
+        if (rc > 0 && pkt.type == DP_ACK &&
+            pkt.connection_id == conn->connection_id){
+            handle_ack(conn, &pkt);
+        }
+
+        check_timeouts(conn);
+    }
 }
 
 /* ===========================================================================
@@ -663,46 +678,62 @@ static void advance_contiguous(dp_recv_stream_t *rs) {
      * stops this stream's in-order point, no matter how much data after it
      * has already arrived.
      */
-    (void)rs;
+    while (!rs->fin_seen || rs->contiguous < rs->final_size) {
+        size_t idx = rs->contiguous / DP_MAX_PAYLOAD;
+        if (idx >= rs->have_cap || !rs->have[idx]) break;
+
+        size_t length = DP_MAX_PAYLOAD;
+        if (rs->fin_seen && rs->final_size - rs->contiguous < length) {
+            length = rs->final_size - rs->contiguous;
+        }
+        rs->contiguous += length;
+    }
 }
 
 /* Store one DATA packet. Returns 0 if it should be ACKed (new or duplicate),
  * -4 for a protocol violation, -1 on allocation failure. */
 static int accept_data(dp_connection_t *conn, const dp_packet_t *p) {
-    /* TODO 5: Store one received DATA packet in its stream.
-     *
-     * Validate (return -4 for any violation):
-     *   - stream_id < DP_MAX_STREAMS
-     *   - stream_offset is a multiple of DP_MAX_PAYLOAD
-     *   - a non-FIN packet carries exactly DP_MAX_PAYLOAD bytes
-     *   - end = stream_offset + payload_length <= DP_MAX_STREAM_BYTES
-     *   - if FIN was already seen, end <= final_size
-     *
-     * Let rs = &conn->recv[p->stream_id]; set rs->active = 1.
-     *
-     * FIN: if this packet has DP_FLAG_FIN, it defines the stream's final
-     * size (end). A second FIN must agree, and the final size cannot be
-     * smaller than data already received (rs->max_end). Set rs->fin_seen and
-     * rs->final_size.
-     *
-     * Data (payload_length > 0):
-     *   - ensure_capacity(rs, end); return -1 on failure.
-     *   - idx = stream_offset / DP_MAX_PAYLOAD. If rs->have[idx] is already
-     *     set, this is a DUPLICATE: increment the duplicates statistic, log
-     *     it with log_net_event(conn, "DUP", p, "already have this data"),
-     *     and return 0 (the caller still ACKs it). Duplicates are detected by
-     *     stream offset, not packet number. Why?
-     *   - Otherwise copy the payload to rs->buf + stream_offset, set
-     *     rs->have[idx], and update rs->max_end.
-     *
-     * Finally call advance_contiguous(rs) and return 0.
-     */
-    (void)p;
-    (void)ensure_capacity;
-    (void)advance_contiguous;
-    fprintf(stderr, "%s: accept_data: NOT IMPLEMENTED\n",
-            conn && conn->role ? conn->role : "dp-proto");
-    return DP_ERR_NOT_IMPLEMENTED;
+    int fin = (p->flags & DP_FLAG_FIN) != 0;
+    if (p->stream_id >= DP_MAX_STREAMS ||
+        p->stream_offset % DP_MAX_PAYLOAD != 0 ||
+        p->stream_offset > DP_MAX_STREAM_BYTES ||
+        p->payload_length > DP_MAX_PAYLOAD ||
+        (!fin && p->payload_length != DP_MAX_PAYLOAD)) {
+        return -4;
+    }
+
+    size_t end = (size_t)p->stream_offset + p->payload_length;
+    dp_recv_stream_t *rs = &conn->recv[p->stream_id];
+    if (end > DP_MAX_STREAM_BYTES ||
+        (rs->fin_seen && end > rs->final_size) ||
+            (fin && ((rs->fin_seen && end != rs->final_size) ||
+            end < rs->max_end))){
+        return -4;
+    }
+
+    if (p->payload_length > 0 && ensure_capacity(rs, end) < 0) return -1;
+
+    rs->active = 1;
+    if (fin){
+        rs->fin_seen = 1;
+        rs->final_size = end;
+    }
+
+    if (p->payload_length > 0){
+        size_t idx = p->stream_offset / DP_MAX_PAYLOAD;
+        if (rs->have[idx]) {
+            state_for(conn)->stats.duplicates++;
+            log_net_event(conn, "DUP", p, "already have this data");
+            return 0;
+        }
+
+        memcpy(rs->buf + p->stream_offset, p->payload, p->payload_length);
+        rs->have[idx] = 1;
+        if (end > rs->max_end) rs->max_end = end;
+    }
+
+    advance_contiguous(rs);
+    return 0;
 }
 
 /* Find a stream with newly in-order bytes (or a just-completed stream) and
@@ -710,26 +741,25 @@ static int accept_data(dp_connection_t *conn, const dp_packet_t *p) {
  * Streams are checked round-robin starting at conn->recv_rr. */
 static int next_delivery(dp_connection_t *conn, uint32_t *stream_id,
                          const uint8_t **data, size_t *len, int *fin) {
-    /* TODO 6b: Hand newly in-order data to the application.
-     *
-     * Check streams round-robin starting at conn->recv_rr. For the first
-     * active stream that has new in-order bytes (contiguous > delivered) or
-     * has just completed (FIN seen, contiguous == final_size, and
-     * fin_delivered not yet set):
-     *   - *stream_id = that stream; *data = rs->buf + rs->delivered (NULL if
-     *     buf is NULL); *len = contiguous - delivered; *fin = completed?
-     *   - set delivered = contiguous; set fin_delivered if completed;
-     *   - conn->recv_rr = next stream after this one;
-     *   - return 1.
-     * Return 0 if no stream has anything new.
-     */
-    (void)stream_id;
-    (void)data;
-    (void)len;
-    (void)fin;
-    fprintf(stderr, "%s: next_delivery: NOT IMPLEMENTED\n",
-            conn && conn->role ? conn->role : "dp-proto");
-    return DP_ERR_NOT_IMPLEMENTED;
+    for (int i=0; i<DP_MAX_STREAMS; ++i){
+        int sid = (conn->recv_rr + i) % DP_MAX_STREAMS;
+        dp_recv_stream_t *rs = &conn->recv[sid];
+        if (!rs->active) continue;
+
+        int completed= rs->fin_seen && rs->contiguous == rs->final_size &&
+                        !rs->fin_delivered;
+        if (rs->contiguous == rs->delivered && !completed) continue;
+
+        *stream_id= (uint32_t)sid;
+        *data= rs->buf ? rs->buf + rs->delivered : NULL;
+        *len= rs->contiguous - rs->delivered;
+        *fin= completed;
+        rs->delivered= rs->contiguous;
+        if (completed) rs->fin_delivered= 1;
+        conn->recv_rr= (sid + 1) % DP_MAX_STREAMS;
+        return 1;
+    }
+    return 0;
 }
 
 int dp_stream_read(dp_connection_t *conn, uint32_t *stream_id,
