@@ -1,10 +1,13 @@
 # dp Project, Part 2: Interpretation Questions
 
-**Name:**
-**Drexel ID:**
+**Name:** Eric Makosch
+**Drexel ID:** erm327
 **Parameters** (paste the output of `./params.sh <your-id>`):
 
-```text
+```
+DREXEL_ID=erm327
+DROP=5
+SIZES=152,40,12
 
 ```
 
@@ -37,7 +40,13 @@ The client sends your three files round-robin, one chunk per DATA packet, starti
 3. In **single** mode with window 8, same question.
 4. With **window 1**, do you expect multi and single mode to behave differently? Why or why not?
 
+
 *Your prediction:*
+- **1. A:** I think packet 5 carries file 2's second chunk because the first round will cover packets 1-3 and round 2 will cover the 4-6. 
+- **2. A:** I predict files 1 and 3 to finish within a few ms because file 3 is small and they both keep receiving data on their own streams. I expect file 2 to finsh after 250 ms.
+- **3. A:** I think all three will finish within ms of each other because the receiver can buffer later packets while it waits for packet 5's replacement. I predit that most of the remaining data will already be buffered
+- **4. A:** I think mutli mode will let file 3 still finish before file 2's missing packet is retransmitted because file 3 has its own stream. In single mode, I expectfile 3 to wait behind the missing packet. 
+
 
 ---
 
