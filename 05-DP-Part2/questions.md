@@ -1,13 +1,11 @@
 # dp Project, Part 2: Interpretation Questions
 
 **Name:**
-**Drexel ID:** erm327
+**Drexel ID:**
 **Parameters** (paste the output of `./params.sh <your-id>`):
 
 ```text
-DREXEL_ID=erm327
-DROP=5
-SIZES=152,40,12
+
 ```
 
 ## Ground rules
@@ -40,11 +38,6 @@ The client sends your three files round-robin, one chunk per DATA packet, starti
 4. With **window 1**, do you expect multi and single mode to behave differently? Why or why not?
 
 *Your prediction:*
-
-1. Packet 5 belongs to file 2. Packets 1–3 carry the first chunks of files 1–3, and packets 4–6 carry their second chunks. Equivalently, `((5 - 1) % 3) + 1 = 2`.
-2. With window 8 in multi mode, files 1 and 3 should finish within a few milliseconds. Their streams can deliver data while stream 2 waits about 250 ms for the sender to retransmit its second chunk.
-3. With window 8 in single mode, all three files should finish after roughly 250 ms. They all have data after the gap in stream 0, so later arrivals can be buffered and ACKed while delivery waits for the missing chunk.
-4. With window 1, both modes should delay all three files by roughly 250 ms. Packet 5 fills the only slot until it times out, and its replacement occupies that slot until the ACK arrives. The sender therefore cannot send later chunks on any stream during the wait.
 
 ---
 
